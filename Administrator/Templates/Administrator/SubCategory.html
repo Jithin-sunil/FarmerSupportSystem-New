@@ -1,0 +1,190 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.subcatx5-container {
+    width: 65%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.subcatx5-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Form box */
+.subcatx5-formbox {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid violet;
+}
+
+/* Inputs & Select */
+.subcatx5-input,
+.subcatx5-select {
+    width: 95%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 2px solid indigo;
+}
+
+/* Button */
+.subcatx5-btn {
+    background: linear-gradient(90deg, red, orange, yellow, green, blue);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.subcatx5-btn:hover {
+    opacity: 0.85;
+}
+
+/* Back link */
+.subcatx5-back {
+    display: inline-block;
+    margin-top: 10px;
+    color: blue;
+    text-decoration: none;
+}
+
+.subcatx5-back:hover {
+    text-decoration: underline;
+}
+
+/* Table */
+.subcatx5-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+.subcatx5-table th {
+    background: linear-gradient(90deg, violet, indigo, blue, green, yellow, orange, red);
+    color: white;
+    padding: 10px;
+}
+
+.subcatx5-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Action buttons */
+.subcatx5-delete {
+    background-color: red;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.subcatx5-delete:hover {
+    background-color: darkred;
+}
+
+.subcatx5-edit {
+    background-color: green;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.subcatx5-edit:hover {
+    background-color: darkgreen;
+}
+</style>
+
+<div class="subcatx5-container">
+
+    <h2 class="subcatx5-title">SUBCATEGORY FORM</h2>
+
+    <div class="subcatx5-formbox">
+        <form method="post">
+            {% csrf_token %}
+            <table width="100%">
+                
+                <tr>
+                    <td>Category</td>
+                    <td>
+                        <select name="txt_ddlSubCategory" class="subcatx5-select" required>
+                            <option value="">--select--</option>
+                            {% for i in categorydata %}
+                            <option value="{{i.id}}"
+                                {% if i.id == editdata.category_id %} selected {% endif %}>
+                                {{i.category_name}}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>SubCategory</td>
+                    <td>
+                        <input type="text" name="txt_subcategory"
+                               class="subcatx5-input"
+                               value="{{editdata.subcategory_name}}"
+                               placeholder="Your SubCategory.." required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit" class="subcatx5-btn">
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+
+        <a href="{% url 'Administrator:homepage' %}" class="subcatx5-back">← Back</a>
+    </div>
+
+    <table class="subcatx5-table">
+        <tr>
+            <th>SNO</th>
+            <th>Category</th>
+            <th>Subcategory Name</th>
+            <th>Delete</th>
+            <th>Edit</th>
+        </tr>
+
+        {% for i in subcategorydata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.category.category_name}}</td>
+            <td>{{i.subcategory_name}}</td>
+            <td>
+                <a href="{% url 'Administrator:Delsubcategory' i.id %}" class="subcatx5-delete">Delete</a>
+            </td>
+            <td>
+                <a href="{% url 'Administrator:Editsubcategory' i.id %}" class="subcatx5-edit">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

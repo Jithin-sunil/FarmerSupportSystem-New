@@ -1,0 +1,155 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.farmerx11-container {
+    width: 95%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.farmerx11-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Table */
+.farmerx11-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+.farmerx11-table th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Cells */
+.farmerx11-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Zebra rows */
+.farmerx11-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Image */
+.farmerx11-img {
+    width: 80px;
+    border-radius: 5px;
+}
+
+/* Action buttons */
+.farmerx11-verify {
+    background-color: #27ae60;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+.farmerx11-verify:hover {
+    background-color: #1e8449;
+}
+
+.farmerx11-reject {
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.farmerx11-reject:hover {
+    background-color: #c0392b;
+}
+
+/* Status text */
+.farmerx11-status-approved {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.farmerx11-status-rejected {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Back link */
+.farmerx11-back {
+    display: inline-block;
+    margin-top: 15px;
+    color: #2980b9;
+    text-decoration: none;
+}
+
+.farmerx11-back:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="farmerx11-container">
+
+    <h2 class="farmerx11-title">Farmer Verification</h2>
+
+    <table class="farmerx11-table">
+        <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Photo</th>
+            <th>District</th>
+            <th>Place</th>
+            <th>Password</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in farmdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.farmer_name}}</td>
+            <td>{{i.farmer_email}}</td>
+            <td>{{i.farmer_contact}}</td>
+            <td>{{i.farmer_address}}</td>
+            <td><img src="{{i.farmer_photo.url}}" class="farmerx11-img"></td>
+            <td>{{i.farmer_place.district.district_name}}</td>
+            <td>{{i.farmer_place.place_name}}</td>
+            <td>********</td>
+            <td>
+                {% if i.farmer_status == 0 %}
+                    <a href="{% url 'Administrator:farmerverify' i.id %}" class="farmerx11-verify">Verify</a>
+                    <a href="{% url 'Administrator:farmerreject' i.id %}" class="farmerx11-reject">Reject</a>
+                {% elif i.farmer_status == 1 %}
+                    <span class="farmerx11-status-approved">Verified</span>
+                {% elif i.farmer_status == 2 %}
+                    <span class="farmerx11-status-rejected">Rejected</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Administrator:homepage' %}" class="farmerx11-back">← Back</a>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

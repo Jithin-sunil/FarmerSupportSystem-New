@@ -1,0 +1,128 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.noti-page{
+    background:linear-gradient(135deg,#e3f2fd,#fef9e7);
+    padding:40px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- CARD ---------- */
+.noti-card{
+    width:80%;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ---------- TITLE ---------- */
+.noti-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#3498db; /* blue */
+    margin-bottom:20px;
+}
+
+/* ---------- TABLE ---------- */
+.noti-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER */
+.noti-table th{
+    background:#3498db;
+    color:#fff;
+    padding:12px;
+    text-align:center;
+}
+
+/* ROW */
+.noti-table td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+/* alternate row */
+.noti-table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* ---------- CONTENT STYLING ---------- */
+.noti-content{
+    color:#e67e22; /* orange */
+    font-weight:500;
+}
+
+/* ---------- DATE ---------- */
+.noti-date{
+    color:#27ae60; /* green */
+    font-weight:600;
+}
+
+/* ---------- SLNO ---------- */
+.noti-slno{
+    color:#e74c3c; /* red */
+    font-weight:700;
+}
+
+/* ---------- TITLE TEXT ---------- */
+.noti-text{
+    color:#2c3e50;
+    font-weight:600;
+}
+
+</style>
+
+<div class="noti-page">
+
+    <div class="noti-card">
+
+        <div class="noti-title">Notifications</div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <table class="noti-table">
+
+                <tr>
+                    <th>Sl No</th>
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th>Date</th>
+                </tr>
+
+                {% for i in notidata %}
+                <tr>
+                    <td class="noti-slno">{{forloop.counter}}</td>
+
+                    <td class="noti-text">
+                        {{i.noti_title}}
+                    </td>
+
+                    <td class="noti-content">
+                        {{i.noti_content}}
+                    </td>
+
+                    <td class="noti-date">
+                        {{i.noti_date}}
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

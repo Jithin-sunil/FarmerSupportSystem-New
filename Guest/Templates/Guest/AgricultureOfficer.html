@@ -1,0 +1,195 @@
+{% extends 'Guest/Header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .reg-container {
+        width: 50%;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        padding: 30px;
+    }
+
+    .reg-title {
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        color: #ff6f61;
+        margin-bottom: 20px;
+    }
+
+    .reg-table {
+        width: 100%;
+    }
+
+    .reg-label {
+        padding: 12px;
+        font-weight: bold;
+        color: #444;
+        width: 35%;
+    }
+
+    .reg-input {
+        width: 95%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .reg-input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0,123,255,0.3);
+    }
+
+    textarea.reg-input {
+        resize: none;
+    }
+
+    .reg-select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .btn-group {
+        text-align: center;
+        padding-top: 15px;
+    }
+
+    .btn-submit {
+        background: linear-gradient(45deg, #ff6f61, #ff9966);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    .btn-submit:hover {
+        background: linear-gradient(45deg, #ff5a4d, #ff884d);
+    }
+
+    .btn-reset {
+        background: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .btn-reset:hover {
+        background: #5a6268;
+    }
+</style>
+
+<div class="reg-container">
+    <div class="reg-title">Officer Registration</div>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table class="reg-table">
+
+            <tr>
+                <td class="reg-label">Name</td>
+                <td><input type="text" name="txt_name" class="reg-input" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                
+                </td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">Email</td>
+                <td><input type="email" name="txt_email" class="reg-input" required></td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">Contact</td>
+                <td><input type="text" name="txt_contact" class="reg-input" required                     
+                    pattern="[7-9]{1}[0-9]{9}"
+                    title="Phone number with 7-9 and remaining 9 digits" minlength="10" maxlength="10">                
+                </td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">Address</td>
+                <td><textarea name="txt_address" class="reg-input" required></textarea></td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">Photo</td>
+                <td><input type="file" name="txt_photo" class="reg-input" accept="image/*" required></td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">Proof</td>
+                <td><input type="file" name="txt_proof" class="reg-input" accept="image/*" required></td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">District</td>
+                <td>
+                    <select name="txt_ddldistrict" id="district" class="reg-select" required>
+                        <option value="">--select--</option>
+                        {% for i in districtdata %}
+                        <option value="{{i.id}}">{{i.district_name}}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">Place</td>
+                <td>
+                    <select name="txt_place" id="place" class="reg-select" required>
+                        <option value="">--select--</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="reg-label">Password</td>
+                <td><input type="password" name="txt_password" class="reg-input" required
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Must contain number, uppercase, lowercase, min 8 character">
+                    <div class="error-note-x77">Use strong password</div>                
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="btn-group">
+            <input type="submit" value="Register" class="btn-submit">
+            <input type="reset" value="Cancel" class="btn-reset">
+        </div>
+    </form>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+  $("#district").change(function () {
+    var did = $(this).val();
+    var ur = "{% url 'Guest:ajaxplace' %}";
+    $.ajax({
+      url: ur,
+      data: { did: did },
+      success: function (data) {
+        $("#place").html(data);
+      },
+    });
+  });
+</script>
+
+{% endblock %}

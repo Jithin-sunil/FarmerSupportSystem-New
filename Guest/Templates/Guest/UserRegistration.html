@@ -1,0 +1,194 @@
+{% extends 'Guest/Header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(120deg, #e3f2fd, #e8f5e9);
+        font-family: Arial, sans-serif;
+    }
+
+    .regbox-x77 {
+        width: 50%;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .regtitle-x77 {
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        color: #1565c0; /* BLUE */
+        margin-bottom: 20px;
+    }
+
+    .regtable-x77 {
+        width: 100%;
+    }
+
+    .reglabel-x77 {
+        padding: 10px;
+        font-weight: bold;
+        color: #2e7d32; /* GREEN */
+        width: 35%;
+    }
+
+    .reginput-x77 {
+        width: 95%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .reginput-x77:focus {
+        border-color: #1565c0; /* BLUE */
+        box-shadow: 0 0 6px rgba(21,101,192,0.4);
+    }
+
+    .regselect-x77 {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .row-highlight-x77 {
+        background-color: #fff3e0; /* LIGHT ORANGE */
+    }
+
+    .btn-area-x77 {
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    .btn-submit-x77 {
+        background: linear-gradient(45deg, #2e7d32, #ff9800); /* GREEN → ORANGE */
+        color: #fff;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit-x77:hover {
+        background: linear-gradient(45deg, #1b5e20, #e65100);
+    }
+
+    .error-note-x77 {
+        color: #d32f2f; /* RED */
+        font-size: 12px;
+    }
+
+</style>
+
+<div class="regbox-x77">
+    <div class="regtitle-x77">User Registration</div>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table class="regtable-x77">
+
+            <tr>
+                <td class="reglabel-x77">Name</td>
+                <td>
+                    <input type="text" name="txt_name" class="reginput-x77" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">
+                </td>
+            </tr>
+
+            <tr class="row-highlight-x77">
+                <td class="reglabel-x77">Email</td>
+                <td><input type="email" name="txt_email" class="reginput-x77" required></td>
+            </tr>
+
+            <tr>
+                <td class="reglabel-x77">Contact</td>
+                <td>
+                    <input type="text" name="txt_contact" class="reginput-x77" required
+                    pattern="[7-9]{1}[0-9]{9}"
+                    title="Phone number with 7-9 and remaining 9 digits" minlength="10" maxlength="10">
+                </td>
+            </tr>
+
+            <tr class="row-highlight-x77">
+                <td class="reglabel-x77">Address</td>
+                <td><textarea name="txt_address" class="reginput-x77" required></textarea></td>
+            </tr>
+
+            <tr>
+                <td class="reglabel-x77">Date Of Birth</td>
+                <td><input type="date" name="txt_date" class="reginput-x77" required></td>
+            </tr>
+
+            <tr class="row-highlight-x77">
+                <td class="reglabel-x77">Photo</td>
+                <td><input type="file" name="txt_photo" class="reginput-x77" accept="image/*" required></td>
+            </tr>
+
+            <tr>
+                <td class="reglabel-x77">Proof</td>
+                <td><input type="file" name="txt_proof" class="reginput-x77" required></td>
+            </tr>
+
+            <tr class="row-highlight-x77">
+                <td class="reglabel-x77">District</td>
+                <td>
+                    <select name="txt_ddldistrict" id="district" class="regselect-x77" required>
+                        <option value="">--select--</option>
+                        {% for i in districtdata %}
+                        <option value="{{i.id}}">{{i.district_name}}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="reglabel-x77">Place</td>
+                <td>
+                    <select name="txt_place" id="place" class="regselect-x77" required>
+                        <option value="">--select--</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr class="row-highlight-x77">
+                <td class="reglabel-x77">Password</td>
+                <td>
+                    <input type="password" name="txt_password" class="reginput-x77" required
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Must contain number, uppercase, lowercase, min 8 chars">
+                    <div class="error-note-x77">Use strong password</div>
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="btn-area-x77">
+            <input type="submit" value="Submit" class="btn-submit-x77">
+        </div>
+    </form>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+  $("#district").change(function () {
+    var did = $(this).val();
+    var ur = "{% url 'Guest:ajaxplace' %}";
+    $.ajax({
+      url: ur,
+      data: { did: did },
+      success: function (data) {
+        $("#place").html(data);
+      },
+    });
+  });
+</script>
+
+{% endblock %}

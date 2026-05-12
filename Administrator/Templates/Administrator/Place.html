@@ -1,0 +1,181 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.placex8-container {
+    width: 65%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.placex8-title {
+    text-align: center;
+    color: #34495e;
+    margin-bottom: 20px;
+}
+
+/* Form box */
+.placex8-formbox {
+    background: #f4f6f7;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Input & Select */
+.placex8-input,
+.placex8-select {
+    width: 95%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
+
+/* Button */
+.placex8-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.placex8-btn:hover {
+    background-color: #2c80b4;
+}
+
+/* Back link */
+.placex8-back {
+    display: inline-block;
+    margin-top: 10px;
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.placex8-back:hover {
+    text-decoration: underline;
+}
+
+/* Table */
+.placex8-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+.placex8-table th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 10px;
+}
+
+.placex8-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Actions */
+.placex8-delete {
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.placex8-delete:hover {
+    background-color: #c0392b;
+}
+
+.placex8-edit {
+    background-color: #27ae60;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.placex8-edit:hover {
+    background-color: #1e8449;
+}
+</style>
+
+<div class="placex8-container">
+
+    <h2 class="placex8-title">Place Form</h2>
+
+    <div class="placex8-formbox">
+        <form method="post">
+            {% csrf_token %}
+            <table width="100%">
+                
+                <tr>
+                    <td>District</td>
+                    <td>
+                        <select name="txt_ddlPlace" class="placex8-select" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                        
+                            <option value="">--select--</option>
+                            {% for i in districtdata %}
+                            <option value="{{i.id}}"
+                                {% if i.id == editdata.district_id %} selected {% endif %}>
+                                {{i.district_name}}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Place</td>
+                    <td>
+                        <input type="text" name="txt_placename"
+                               class="placex8-input"
+                               value="{{editdata.place_name}}"
+                               placeholder="Enter Place Name" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit" class="placex8-btn">
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+
+        <a href="{% url 'Administrator:homepage' %}" class="placex8-back">← Back</a>
+    </div>
+
+    <table class="placex8-table">
+        <tr>
+            <th>SNO</th>
+            <th>District Name</th>
+            <th>Place Name</th>
+            <th>Delete</th>
+            <th>Edit</th>
+        </tr>
+
+        {% for i in placedata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.district.district_name}}</td>
+            <td>{{i.place_name}}</td>
+            <td>
+                <a href="{% url 'Administrator:Delplace' i.id %}" class="placex8-delete">Delete</a>
+            </td>
+            <td>
+                <a href="{% url 'Administrator:Editplace' i.id %}" class="placex8-edit">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock %}

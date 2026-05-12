@@ -1,0 +1,119 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amount Form</title>
+
+    <style>
+        /* Container */
+        .amt-page-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            background-color: #f4f6f9;
+        }
+
+        /* Form Box */
+        .amt-form-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+
+        /* Title */
+        .amt-form-title {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Table styling */
+        .amt-table {
+            width: 100%;
+        }
+
+        .amt-label {
+            font-size: 14px;
+            color: #555;
+            padding-bottom: 8px;
+        }
+
+        /* Input */
+        .amt-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .amt-input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+
+        /* Button */
+        .amt-submit-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .amt-submit-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="amt-page-wrapper">
+        <div class="amt-form-box">
+            <div class="amt-form-title">Enter Amount</div>
+
+            <form action="" method="post">
+                {% csrf_token %}
+
+                <table class="amt-table">
+                    <tr>
+                        <td class="amt-label">Amount</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="number" name="txt_amount" class="amt-input" id="amount">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top:15px;">
+                            <input type="submit" value="Submit" class="amt-submit-btn">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

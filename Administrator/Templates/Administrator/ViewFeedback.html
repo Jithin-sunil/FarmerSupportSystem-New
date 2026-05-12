@@ -1,0 +1,99 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.fb-container-x9 {
+    width: 90%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.fb-title-x9 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Table Styling */
+.fb-table-x9 {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.fb-table-x9 thead {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.fb-table-x9 th {
+    padding: 12px;
+    text-align: center;
+}
+
+/* Rows */
+.fb-table-x9 td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Alternate Row Color */
+.fb-table-x9 tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Hover Effect */
+.fb-table-x9 tbody tr:hover {
+    background-color: #f1f1f1;
+    transition: 0.3s;
+}
+
+/* Bold Content */
+.fb-content-x9 {
+    font-weight: 600;
+    color: #222;
+}
+
+/* Date */
+.fb-date-x9 {
+    color: #666;
+}
+</style>
+
+<div class="fb-container-x9">
+    <div class="fb-title-x9">User Feedback</div>
+
+    <form method="post">
+        {% csrf_token %}
+        <table class="fb-table-x9">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Content</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in feeddata %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td class="fb-content-x9">{{ i.feedback_content }}</td>
+                    <td class="fb-date-x9">{{ i.feedback_date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No feedback available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+
+{% endblock %}

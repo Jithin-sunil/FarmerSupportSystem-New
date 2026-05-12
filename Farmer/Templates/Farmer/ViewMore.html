@@ -1,0 +1,225 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.pview-page{
+    background:linear-gradient(135deg,#e3f2fd,#fef9e7);
+    padding:30px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- CARD ---------- */
+.pview-card{
+    width:80%;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+}
+
+/* ---------- TITLE ---------- */
+.pview-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#3498db; /* blue */
+    margin-bottom:15px;
+}
+
+/* ---------- TABLE ---------- */
+.pview-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.pview-table td, .pview-table th{
+    padding:10px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+/* HEADER */
+.pview-table th{
+    background:#3498db;
+    color:#fff;
+}
+
+/* alternate rows */
+.pview-table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* ---------- IMAGE ---------- */
+.pview-img{
+    width:150px;
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
+    border:3px solid #2ecc71; /* green */
+}
+
+/* ---------- TEXT COLORS ---------- */
+.pview-label{
+    font-weight:700;
+    color:#e74c3c; /* red */
+    text-align:left;
+}
+
+.pview-value{
+    color:#2c3e50;
+    font-weight:500;
+    text-align:left;
+}
+
+.pview-price{
+    color:#27ae60;
+    font-weight:700;
+}
+.pview-price:before{
+    content:"₹ ";
+}
+
+/* ---------- GALLERY ---------- */
+.pview-gallery-img{
+    width:120px;
+    height:100px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid #3498db;
+}
+
+/* ---------- RATING ---------- */
+.pview-user{
+    color:#2c3e50;
+    font-weight:600;
+}
+
+.pview-review{
+    color:#8e44ad; /* purple */
+}
+
+.pview-rating{
+    color:#f1c40f; /* yellow */
+    font-weight:700;
+}
+
+</style>
+
+<div class="pview-page">
+
+    <!-- PRODUCT DETAILS -->
+    <div class="pview-card">
+        <div class="pview-title">Product Details</div>
+
+        <table class="pview-table">
+
+            <tr>
+                <td colspan="2">
+                    <img src="{{productdata.product_photo.url}}" class="pview-img">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="pview-label">Name</td>
+                <td class="pview-value">{{productdata.product_name}}</td>
+            </tr>
+
+            <tr>
+                <td class="pview-label">Description</td>
+                <td class="pview-value">{{productdata.product_description}}</td>
+            </tr>
+
+            <tr>
+                <td class="pview-label">Amount</td>
+                <td class="pview-price">{{productdata.product_price}}</td>
+            </tr>
+
+            <tr>
+                <td class="pview-label">Category</td>
+                <td class="pview-value">
+                    {{productdata.product_subcategory.category.category_name}}
+                </td>
+            </tr>
+
+            <tr>
+                <td class="pview-label">SubCategory</td>
+                <td class="pview-value">
+                    {{productdata.product_subcategory.subcategory_name}}
+                </td>
+            </tr>
+
+        </table>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="pview-card">
+        <div class="pview-title">Gallery</div>
+
+        <table class="pview-table">
+
+            {% for i in gallerydata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>
+                    <img src="{{i.gallery_file.url}}" class="pview-gallery-img">
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+    <!-- RATINGS -->
+    <div class="pview-card">
+        <div class="pview-title">Ratings & Reviews</div>
+
+        <table class="pview-table">
+
+            <tr>
+                <th>Sl No</th>
+                <th>User</th>
+                <th>Photo</th>
+                <th>Review</th>
+                <th>Rating</th>
+            </tr>
+
+            {% for i in ratedata %}
+            <tr>
+
+                <td>{{forloop.counter}}</td>
+
+                <td class="pview-user">
+                    {{i.farmer_id.farmer_name}}
+                </td>
+
+                <td>
+                    <img src="{{i.farmer_id.farmer_photo.url}}" 
+                         class="pview-gallery-img">
+                </td>
+
+                <td class="pview-review">
+                    {{i.content}}
+                </td>
+
+                <td class="pview-rating">
+                    ⭐ {{i.rating}}
+                </td>
+
+            </tr>
+            {% endfor %}
+                        <tr>
+                <td>
+                    <a href="{% url 'Farmer:viewproduct' %}">Back</a>
+                </td>
+            </tr>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

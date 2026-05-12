@@ -1,0 +1,154 @@
+{% extends 'AgricultureOfficer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.offprofile-page{
+    background:linear-gradient(135deg,#e3f2fd,#fef9e7);
+    padding:40px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- CARD ---------- */
+.offprofile-card{
+    width:500px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* ---------- TITLE ---------- */
+.offprofile-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#3498db; /* blue */
+    margin-bottom:20px;
+}
+
+/* ---------- TABLE ---------- */
+.offprofile-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* CELL */
+.offprofile-table td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+/* alternate row */
+.offprofile-table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* ---------- IMAGE ---------- */
+.offprofile-img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid #2ecc71; /* green */
+    display:block;
+    margin:auto;
+}
+
+/* ---------- LABEL ---------- */
+.offprofile-label{
+    font-weight:700;
+    color:#e74c3c; /* red */
+    width:40%;
+}
+
+/* ---------- VALUE ---------- */
+.offprofile-value{
+    color:#2c3e50;
+    font-weight:500;
+}
+
+/* ---------- BACK ---------- */
+.offprofile-back{
+    display:inline-block;
+    margin-top:15px;
+    color:#f39c12;
+    font-weight:600;
+    text-decoration:none;
+}
+.offprofile-back:hover{
+    text-decoration:underline;
+}
+
+</style>
+
+<div class="offprofile-page">
+
+    <div class="offprofile-card">
+
+        <div class="offprofile-title">My Profile</div>
+
+        <table class="offprofile-table">
+
+            <tr>
+                <td colspan="2">
+                    <img src="{{officerdata.officer_photo.url}}" 
+                         class="offprofile-img">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="offprofile-label">Name</td>
+                <td class="offprofile-value">
+                    {{officerdata.officer_name}}
+                </td>
+            </tr>
+
+            <tr>
+                <td class="offprofile-label">Email</td>
+                <td class="offprofile-value">
+                    {{officerdata.officer_email}}
+                </td>
+            </tr>
+
+            <tr>
+                <td class="offprofile-label">Contact</td>
+                <td class="offprofile-value">
+                    {{officerdata.officer_contact}}
+                </td>
+            </tr>
+
+            <tr>
+                <td class="offprofile-label">Address</td>
+                <td class="offprofile-value">
+                    {{officerdata.officer_address}}
+                </td>
+            </tr>
+
+            <tr>
+                <td class="offprofile-label">District</td>
+                <td class="offprofile-value">
+                    {{officerdata.officer_place.district.district_name}}
+                </td>
+            </tr>
+
+            <tr>
+                <td class="offprofile-label">Place</td>
+                <td class="offprofile-value">
+                    {{officerdata.officer_place.place_name}}
+                </td>
+            </tr>
+
+        </table>
+
+        <a href="{% url 'AgricultureOfficer:homepage' %}" class="offprofile-back">
+            ← Back
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

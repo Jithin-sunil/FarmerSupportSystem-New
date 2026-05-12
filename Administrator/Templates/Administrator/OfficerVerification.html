@@ -1,0 +1,156 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.officerx11-container {
+    width: 95%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.officerx11-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Table */
+.officerx11-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+.officerx11-table th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 10px;
+}
+
+/* Cells */
+.officerx11-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Zebra rows */
+.officerx11-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Images */
+.officerx11-img {
+    width: 80px;
+    border-radius: 5px;
+}
+
+/* Action buttons */
+.officerx11-verify {
+    background-color: #27ae60;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+.officerx11-verify:hover {
+    background-color: #1e8449;
+}
+
+.officerx11-reject {
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.officerx11-reject:hover {
+    background-color: #c0392b;
+}
+
+/* Status text */
+.officerx11-status-ok {
+    color: green;
+    font-weight: bold;
+}
+
+.officerx11-status-reject {
+    color: red;
+    font-weight: bold;
+}
+
+/* Back link */
+.officerx11-back {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #2980b9;
+}
+
+.officerx11-back:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="officerx11-container">
+
+    <h2 class="officerx11-title">Officer Verification</h2>
+
+    <table class="officerx11-table">
+        <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Photo</th>
+            <th>Proof</th>
+            <th>District</th>
+            <th>Place</th>
+            <th>Password</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in officerdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.officer_name}}</td>
+            <td>{{i.officer_email}}</td>
+            <td>{{i.officer_contact}}</td>
+            <td>{{i.officer_address}}</td>
+            <td><img src="{{i.officer_photo.url}}" class="officerx11-img"></td>
+            <td><img src="{{i.officer_proof.url}}" class="officerx11-img"></td>
+            <td>{{i.officer_place.district.district_name}}</td>
+            <td>{{i.officer_place.place_name}}</td>
+            <td>********</td>
+            <td>
+                {% if i.officer_status == 0 %}
+                    <a href="{% url 'Administrator:officerverify' i.id %}" class="officerx11-verify">Verify</a>
+                    <a href="{% url 'Administrator:officerreject' i.id %}" class="officerx11-reject">Reject</a>
+                {% elif i.officer_status == 1 %}
+                    <span class="officerx11-status-ok">Verified</span>
+                {% elif i.officer_status == 2 %}
+                    <span class="officerx11-status-reject">Rejected</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Administrator:homepage' %}" class="officerx11-back">← Back</a>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

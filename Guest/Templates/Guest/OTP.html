@@ -1,0 +1,120 @@
+{% extends 'Guest/Header.html' %}
+{% block content %}
+
+<style>
+
+    body{
+        margin:0;
+        padding:0;
+        background: linear-gradient(135deg,#ffffff,#ffe4f1,#e1bee7);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* MAIN BOX */
+    .otp-shell-vx21{
+        width:380px;
+        margin:90px auto;
+        background:#ffffff;
+        padding:35px;
+        border-radius:22px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.18);
+        border:3px solid #f8bbd0;
+    }
+
+    /* TITLE */
+    .otp-title-vx21{
+        text-align:center;
+        font-size:30px;
+        font-weight:bold;
+        color:#8e24aa;
+        margin-bottom:25px;
+        letter-spacing:1px;
+    }
+
+    /* LABEL */
+    .otp-label-vx21{
+        display:block;
+        margin-bottom:10px;
+        font-size:16px;
+        font-weight:600;
+        color:#d81b60;
+    }
+
+    /* INPUT FIELD */
+    .otp-input-vx21{
+        width:100%;
+        padding:14px;
+        border-radius:12px;
+        border:2px solid #ce93d8;
+        outline:none;
+        font-size:16px;
+        box-sizing:border-box;
+        transition:0.4s;
+        background:#fff;
+    }
+
+    .otp-input-vx21:focus{
+        border-color:#ff9800;
+        box-shadow:0 0 10px rgba(255,152,0,0.5);
+    }
+
+    /* BUTTON */
+    .otp-btn-vx21{
+        width:100%;
+        padding:13px;
+        margin-top:25px;
+        border:none;
+        border-radius:14px;
+        font-size:16px;
+        font-weight:bold;
+        color:white;
+        cursor:pointer;
+        transition:0.4s;
+        background:linear-gradient(45deg,#ffca28,#ff7043);
+    }
+
+    .otp-btn-vx21:hover{
+        transform:scale(1.03);
+        background:linear-gradient(45deg,#fbc02d,#f4511e);
+    }
+
+    /* BOTTOM DESIGN */
+    .otp-line-vx21{
+        height:5px;
+        width:100%;
+        margin-top:25px;
+        border-radius:10px;
+        background:linear-gradient(to right,#ffca28,#ff7043,#ec407a,#8e24aa);
+    }
+
+</style>
+
+<div class="otp-shell-vx21">
+
+    <div class="otp-title-vx21">
+        OTP Verification
+    </div>
+
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <label class="otp-label-vx21">Enter OTP</label>
+
+        <input type="number"
+               name="txt_otp"
+               id="txt_otp"
+               class="otp-input-vx21"
+               placeholder="Enter your OTP"
+               required>
+
+        <input type="submit"
+               value="VERIFY OTP"
+               class="otp-btn-vx21">
+
+        <div class="otp-line-vx21"></div>
+
+    </form>
+
+</div>
+
+{% endblock %}

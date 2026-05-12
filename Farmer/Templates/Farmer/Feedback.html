@@ -1,0 +1,174 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.feed-page{
+    background:linear-gradient(135deg,#e3f2fd,#fff3cd);
+    padding:30px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- CARD ---------- */
+.feed-card{
+    width:500px;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ---------- TITLE ---------- */
+.feed-title{
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    color:#3498db;
+    margin-bottom:20px;
+}
+
+/* ---------- INPUT ---------- */
+.feed-input,
+.feed-textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:5px;
+    margin-bottom:15px;
+}
+
+.feed-textarea{
+    height:90px;
+    resize:none;
+}
+
+/* ---------- LABEL ---------- */
+.feed-label{
+    font-weight:600;
+    color:#2c3e50;
+}
+
+/* ---------- BUTTON ---------- */
+.feed-submit{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#e74c3c,#f1c40f,#2ecc71,#3498db);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+.feed-submit:hover{
+    opacity:0.9;
+}
+
+/* ---------- TABLE ---------- */
+.feed-table{
+    width:80%;
+    margin:30px auto;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* ---------- HEADER ---------- */
+.feed-table th{
+    background:#3498db;
+    color:#fff;
+    padding:12px;
+}
+
+/* ---------- ROW ---------- */
+.feed-table td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+/* alternate row colors */
+.feed-table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* ---------- DELETE BUTTON ---------- */
+.feed-delete{
+    background:#e74c3c;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:6px;
+    text-decoration:none;
+}
+.feed-delete:hover{
+    background:#c0392b;
+}
+
+/* ---------- COLORS TOUCH ---------- */
+.feed-date{
+    color:#27ae60;
+    font-weight:600;
+}
+.feed-content{
+    color:#f39c12;
+}
+
+</style>
+
+<div class="feed-page">
+
+    <!-- FORM -->
+    <div class="feed-card">
+        <div class="feed-title">Add Feedback</div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label class="feed-label">Content</label>
+            <textarea name="txt_content" class="feed-textarea" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">        
+        </textarea>
+
+            <label class="feed-label">Date</label>
+            <input type="date" name="txt_date" class="feed-input" required>
+
+            <button type="submit" class="feed-submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <table class="feed-table">
+        <tr>
+            <th>Slno</th>
+            <th>Content</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in feeddata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td class="feed-content">{{i.feedback_content}}</td>
+            <td class="feed-date">{{i.feedback_date}}</td>
+            <td>
+                <a href="{% url 'Farmer:delfeed' i.id %}" class="feed-delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

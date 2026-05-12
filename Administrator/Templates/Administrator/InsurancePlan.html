@@ -1,0 +1,211 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.planx12-container {
+    width: 60%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.planx12-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Form box */
+.planx12-formbox {
+    background: #f4f6f7;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Inputs */
+.planx12-input,
+.planx12-textarea {
+    width: 95%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
+
+/* Button */
+.planx12-btn {
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.planx12-btn:hover {
+    background-color: #1f6391;
+}
+
+/* Table */
+.planx12-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+.planx12-table th {
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+}
+
+.planx12-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Zebra rows */
+.planx12-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Actions */
+.planx12-delete {
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.planx12-delete:hover {
+    background-color: #c0392b;
+}
+
+.planx12-edit {
+    background-color: #27ae60;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.planx12-edit:hover {
+    background-color: #1e8449;
+}
+
+/* Back link */
+.planx12-back {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #2980b9;
+}
+
+.planx12-back:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="planx12-container">
+
+    <h2 class="planx12-title">Insurance Plan</h2>
+
+    <div class="planx12-formbox">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table width="100%">
+
+                <tr>
+                    <td>Plan Name</td>
+                    <td>
+                        <input type="text" name="txt_plname"
+                               class="planx12-input"
+                               value="{{editdata.insurance_name}}" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Detail</td>
+                    <td>
+                        <textarea name="txt_details"
+                                  class="planx12-textarea"
+                                  required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                                  
+                                  {{editdata.insurance_details}}</textarea>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Amount</td>
+                    <td>
+                        <input type="number" name="txt_amount"
+                               class="planx12-input"
+                               value="{{editdata.insurance_amount}}" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Plan File</td>
+                    <td>
+                        <input type="file" name="txt_file" class="planx12-input">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit" class="planx12-btn">
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+
+        <a href="{% url 'Administrator:homepage' %}" class="planx12-back">← Back</a>
+    </div>
+
+    <table class="planx12-table">
+        <tr>
+            <th>SLNO</th>
+            <th>Plan Name</th>
+            <th>Details</th>
+            <th>Amount</th>
+            <th>File</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for i in insurancedata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.insurance_name}}</td>
+            <td>{{i.insurance_details}}</td>
+            <td>{{i.insurance_amount}}</td>
+            <td>
+                {% if i.insurance_file %}
+                <a href="{{ i.insurance_file.url }}" target="_blank">View</a>
+                {% else %}
+                No File
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'Administrator:delplan' i.id %}" class="planx12-delete">Delete</a>
+                <a href="{% url 'Administrator:editplan' i.id %}" class="planx12-edit">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends 'AgricultureOfficer/Header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Upload</title>
+
+    <style>
+        /* Container */
+        .gallery-container {
+            width: 90%;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Form Styling */
+        .gallery-form {
+            width: 50%;
+            margin: 20px auto;
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #f9fff9;
+        }
+
+        .gallery-form table {
+            width: 100%;
+        }
+
+        .gallery-form td {
+            padding: 10px;
+        }
+
+        .gallery-input,
+        .gallery-textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .gallery-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .gallery-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* Table Styling */
+        .gallery-table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        .gallery-table th,
+        .gallery-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .gallery-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .gallery-img {
+            width: 150px;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .gallery-delete {
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .gallery-delete:hover {
+            text-decoration: underline;
+        }
+
+        .gallery-back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 15px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .gallery-back:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+<div class="gallery-container">
+
+    <!-- Upload Form -->
+    <form action="" method="post" enctype="multipart/form-data" class="gallery-form">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td>File</td>
+                <td><input type="file" name="txt_file" class="gallery-input" accept="image/*"></td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td><textarea name="txt_desc" class="gallery-textarea" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                
+                </textarea></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Submit" class="gallery-btn">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <!-- Gallery Table -->
+    <table class="gallery-table">
+        <tr>
+            <th>Sl No</th>
+            <th>Product Name</th>
+            <th>Gallery</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in gallerydata %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.product_id.product_name }}</td>
+            <td>
+                <img src="{{ i.gallery_file.url }}" class="gallery-img">
+            </td>
+            <td>{{ i.gallery_desc }}</td>
+            <td>
+                <a href="{% url 'AgricultureOfficer:delgallery' i.id %}" class="gallery-delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Back Button -->
+    <div style="text-align:center;">
+        <a href="{% url 'AgricultureOfficer:product' %}" class="gallery-back">Back</a>
+    </div>
+
+</div>
+</body>
+</html>
+
+{% endblock %}

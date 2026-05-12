@@ -1,0 +1,168 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.catx4-container {
+    width: 60%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.catx4-title {
+    text-align: center;
+    color: #8e44ad; /* PURPLE */
+    margin-bottom: 20px;
+}
+
+/* Form box */
+.catx4-formbox {
+    background: #fdf4ff; /* light pink */
+    border: 1px solid #e0b3ff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Input */
+.catx4-input {
+    width: 95%;
+    padding: 8px;
+    border: 1px solid #c084fc; /* violet */
+    border-radius: 5px;
+}
+
+/* Submit button */
+.catx4-btn {
+    background-color: #ff69b4; /* PINK */
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.catx4-btn:hover {
+    background-color: #e055a1;
+}
+
+/* Back link */
+.catx4-back {
+    display: inline-block;
+    margin-top: 10px;
+    color: #00bcd4; /* CYAN */
+    text-decoration: none;
+}
+
+.catx4-back:hover {
+    text-decoration: underline;
+}
+
+/* Table */
+.catx4-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+.catx4-table th {
+    background-color: #9b59b6; /* VIOLET */
+    color: white;
+    padding: 10px;
+}
+
+.catx4-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Delete button */
+.catx4-delete {
+    background-color: #e91e63; /* DARK PINK */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.catx4-delete:hover {
+    background-color: #c2185b;
+}
+
+/* Edit button */
+.catx4-edit {
+    background-color: #00bcd4; /* CYAN */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.catx4-edit:hover {
+    background-color: #0097a7;
+}
+</style>
+
+<div class="catx4-container">
+
+    <h2 class="catx4-title">Category Form</h2>
+
+    <div class="catx4-formbox">
+        <form method="post">
+            {% csrf_token %}
+            <table width="100%">
+                <tr>
+                    <td>Category</td>
+                    <td>
+                        <input type="text" name="txt_category"
+                               class="catx4-input"
+                               value="{{editdata.category_name}}"
+                               placeholder="Your Category.." required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit" class="catx4-btn">
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <a href="{% url 'Administrator:homepage' %}" class="catx4-back">← Back</a>
+    </div>
+
+    <table class="catx4-table">
+        <tr>
+            <th>SNO</th>
+            <th>Category Name</th>
+            <th>Delete</th>
+            <th>Edit</th>
+        </tr>
+
+        {% for i in categorydata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.category_name}}</td>
+            <td>
+                <a href="{% url 'Administrator:DelCategory' i.id %}" class="catx4-delete">Delete</a>
+            </td>
+            <td>
+                <a href="{% url 'Administrator:Editcategory' i.id %}" class="catx4-edit">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

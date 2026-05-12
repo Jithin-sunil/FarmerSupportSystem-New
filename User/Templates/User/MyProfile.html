@@ -1,0 +1,141 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+
+<style>
+    /* Unique Class Names for Scoped Styling */
+    .up-profile-container {
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f7f6;
+    }
+
+    .up-card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        overflow: hidden;
+        border: 1px solid #e1e1e1;
+    }
+
+    .up-header {
+        background: #2c3e50;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .up-header h1 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .up-image-section {
+        text-align: center;
+        padding: 30px 0;
+        background: #fcfcfc;
+    }
+
+    .up-avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #fff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .up-details-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .up-details-table tr {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .up-label {
+        padding: 15px 25px;
+        color: #7f8c8d;
+        font-weight: 600;
+        width: 35%;
+        font-size: 14px;
+    }
+
+    .up-value {
+        padding: 15px 25px;
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+    .up-footer {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .up-back-btn {
+        display: inline-block;
+        text-decoration: none;
+        color: #3498db;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .up-back-btn:hover {
+        color: #2980b9;
+    }
+</style>
+
+<div class="up-profile-container">
+    <div class="up-card">
+        <div class="up-header">
+            <h1>My Profile</h1>
+        </div>
+
+        <div class="up-image-section">
+            <img src="{{userdata.user_photo.url}}" alt="Profile Photo" class="up-avatar">
+        </div>
+
+        <table class="up-details-table">
+            <tr>
+                <td class="up-label">NAME</td>
+                <td class="up-value">{{userdata.user_name}}</td>
+            </tr>
+            <tr>
+                <td class="up-label">EMAIL</td>
+                <td class="up-value">{{userdata.user_email}}</td>
+            </tr>
+            <tr>
+                <td class="up-label">CONTACT</td>
+                <td class="up-value">{{userdata.user_contact}}</td>
+            </tr>
+            <tr>
+                <td class="up-label">ADDRESS</td>
+                <td class="up-value">{{userdata.user_address}}</td>
+            </tr>
+            <tr>
+                <td class="up-label">DATE OF BIRTH</td>
+                <td class="up-value">{{userdata.user_dob}}</td>
+            </tr>
+            <tr>
+                <td class="up-label">DISTRICT</td>
+                <td class="up-value">{{userdata.user_place.district.district_name}}</td>
+            </tr>
+            <tr>
+                <td class="up-label">PLACE</td>
+                <td class="up-value">{{userdata.user_place.place_name}}</td>
+            </tr>
+        </table>
+
+        <div class="up-footer">
+            <a href="{% url 'User:HomePage' %}" class="up-back-btn">← Back to Home</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

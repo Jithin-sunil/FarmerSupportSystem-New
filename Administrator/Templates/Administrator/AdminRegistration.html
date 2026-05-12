@@ -1,0 +1,208 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.adminx3-container {
+    width: 65%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.adminx3-title {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Form box */
+.adminx3-formbox {
+    background: #f4f9ff;
+    border: 1px solid #d0e3ff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Inputs */
+.adminx3-input {
+    width: 95%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+/* Buttons */
+.adminx3-btn-submit {
+    background-color: #28a745; /* GREEN */
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.adminx3-btn-submit:hover {
+    background-color: #218838;
+}
+
+/* Back link */
+.adminx3-back {
+    display: inline-block;
+    margin-top: 10px;
+    color: #007bff; /* BLUE */
+    text-decoration: none;
+}
+
+.adminx3-back:hover {
+    text-decoration: underline;
+}
+
+/* Table */
+.adminx3-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+.adminx3-table th {
+    background-color: #007bff; /* BLUE */
+    color: white;
+    padding: 10px;
+}
+
+.adminx3-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Action buttons */
+.adminx3-delete {
+    color: white;
+    background-color: #dc3545; /* RED */
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.adminx3-delete:hover {
+    background-color: #c82333;
+}
+
+.adminx3-edit {
+    color: white;
+    background-color: #fd7e14; /* ORANGE */
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.adminx3-edit:hover {
+    background-color: #e96b0c;
+}
+</style>
+
+<div class="adminx3-container">
+
+    <h2 class="adminx3-title">Admin Registration</h2>
+
+    <div class="adminx3-formbox">
+        <form method="post">
+            {% csrf_token %}
+            <table width="100%">
+                <tr>
+                    <td>Name</td>
+                    <td>
+                        <input type="text" name="txt_name"
+                               class="adminx3-input"
+                               value="{{editdata.admin_name}}"
+                               placeholder="Your Name.." required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Email</td>
+                    <td>
+                        <input type="email" name="txt_email"
+                               class="adminx3-input"
+                               value="{{editdata.admin_email}}"
+                               placeholder="Your Email.." required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Contact</td>
+                    <td>
+                        <input type="text" name="txt_contact"
+                               class="adminx3-input"
+                               value="{{editdata.admin_contact}}"
+                               placeholder="Your Contact.." required
+                    pattern="[7-9]{1}[0-9]{9}"
+                    title="Phone number with 7-9 and remaining 9 digits" minlength="10" maxlength="10">                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Password</td>
+                    <td>
+                        <input type="password" name="txt_password"
+                               class="adminx3-input"
+                               value="{{editdata.admin_password}}"
+                               placeholder="Your Password.." required
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Must contain number, uppercase, lowercase, min 8 chars">
+                    <div class="error-note-x77">Use strong password</div>                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit" class="adminx3-btn-submit">
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <a href="{% url 'Administrator:homepage' %}" class="adminx3-back">← Back</a>
+    </div>
+
+    <table class="adminx3-table">
+        <tr>
+            <th>SNO</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Password</th>
+            <th>Delete</th>
+            <th>Edit</th>
+        </tr>
+
+        {% for i in Admindata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.admin_name}}</td>
+            <td>{{i.admin_email}}</td>
+            <td>{{i.admin_contact}}</td>
+            <td>{{i.admin_password}}</td>
+            <td>
+                <a href="{% url 'Administrator:Deladminregistration' i.id %}" class="adminx3-delete">Delete</a>
+            </td>
+            <td>
+                <a href="{% url 'Administrator:Editadmin' i.id %}" class="adminx3-edit">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

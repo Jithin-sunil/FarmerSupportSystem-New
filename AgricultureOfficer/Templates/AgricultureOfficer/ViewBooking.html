@@ -1,0 +1,135 @@
+{% extends 'AgricultureOfficer/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.order-container-ao {
+    width: 90%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Table Styling */
+.order-table-ao {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Header */
+.order-table-ao thead {
+    background: #2e7d32;
+    color: white;
+}
+
+.order-table-ao th {
+    padding: 12px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Rows */
+.order-table-ao td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* Hover effect */
+.order-table-ao tbody tr:hover {
+    background: #f5f5f5;
+}
+
+/* Image */
+.product-img-ao {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Buttons */
+.btn-ao {
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+    display: inline-block;
+}
+
+.btn-pack-ao { background: #ff9800; }
+.btn-ship-ao { background: #2196f3; }
+.btn-delivery-ao { background: #9c27b0; }
+.btn-delivered-ao { background: #4caf50; }
+
+/* Status text */
+.status-text-ao {
+    font-weight: bold;
+    color: #555;
+}
+</style>
+
+<div class="order-container-ao">
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <table class="order-table-ao">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Farmer Name</th>
+                    <th>Product Image</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in cartdata %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.booking_id.farmer_id.farmer_name}}</td>
+                    <td>
+                        <img src="{{i.product_id.product_photo.url}}" class="product-img-ao">
+                    </td>
+                    <td>{{i.product_id.product_name}}</td>
+                    <td>{{i.cart_quantity}}</td>
+                    <td>
+                        {% if i.booking_id.booking_status == 1 %}
+                            <a href="{% url 'AgricultureOfficer:packed' i.booking_id.id %}" class="btn-ao btn-pack-ao">
+                                Order Packed
+                            </a>
+
+                        {% elif i.booking_id.booking_status == 2 %}
+                            <a href="{% url 'AgricultureOfficer:shipped' i.booking_id.id %}" class="btn-ao btn-ship-ao">
+                                Order Shipped
+                            </a>
+
+                        {% elif i.booking_id.booking_status == 3 %}
+                            <a href="{% url 'AgricultureOfficer:delivery' i.booking_id.id %}" class="btn-ao btn-delivery-ao">
+                                Out For Delivery
+                            </a>
+
+                        {% elif i.booking_id.booking_status == 4 %}
+                            <a href="{% url 'AgricultureOfficer:delivered' i.booking_id.id %}" class="btn-ao btn-delivered-ao">
+                                Order Delivered
+                            </a>
+
+                        {% elif i.booking_id.booking_status == 5 %}
+                            <span class="status-text-ao" style="color: #4caf50;">Delivered</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+
+{% endblock %}

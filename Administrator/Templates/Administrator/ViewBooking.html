@@ -1,0 +1,94 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.cartx12-container {
+    width: 80%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.cartx12-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Table */
+.cartx12-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+.cartx12-table th {
+    background-color: #16a085;
+    color: white;
+    padding: 12px;
+}
+
+/* Cells */
+.cartx12-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Zebra rows */
+.cartx12-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Image */
+.cartx12-img {
+    width: 100px;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Back link */
+.cartx12-back {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #2980b9;
+}
+
+.cartx12-back:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="cartx12-container">
+
+    <h2 class="cartx12-title">Cart Details</h2>
+
+    <table class="cartx12-table">
+        <tr>
+            <th>S.No</th>
+            <th>Farmer Name</th>
+            <th>Product Image</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+        </tr>
+
+        {% for i in cartdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.booking_id.farmer_id.farmer_name}}</td>
+            <td>
+                <img src="{{i.product_id.product_photo.url}}" class="cartx12-img">
+            </td>
+            <td>{{i.product_id.product_name}}</td>
+            <td>{{i.cart_quantity}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Administrator:homepage' %}" class="cartx12-back">← Back</a>
+
+</div>
+
+{% endblock %}

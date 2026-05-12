@@ -1,0 +1,217 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.prod-page{
+    background:linear-gradient(135deg,#e3f2fd,#fef9e7);
+    padding:30px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- CARD ---------- */
+.prod-card{
+    width:95%;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ---------- TITLE ---------- */
+.prod-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#3498db; /* blue */
+    margin-bottom:20px;
+}
+
+/* ---------- TABLE ---------- */
+.prod-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER */
+.prod-table th{
+    background:#3498db;
+    color:#fff;
+    padding:12px;
+    text-align:center;
+}
+
+/* ROW */
+.prod-table td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+/* alternate rows */
+.prod-table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* ---------- IMAGE ---------- */
+.prod-img{
+    width:120px;
+    height:90px;
+    object-fit:cover;
+    border-radius:10px;
+    border:3px solid #2ecc71; /* green */
+}
+
+/* ---------- TEXT COLORS ---------- */
+.prod-slno{
+    color:#e74c3c; /* red */
+    font-weight:700;
+}
+
+.prod-name{
+    color:#2c3e50;
+    font-weight:600;
+}
+
+.prod-desc{
+    color:#e67e22; /* orange/yellow */
+}
+
+.prod-price{
+    color:#27ae60; /* green */
+    font-weight:700;
+}
+.prod-price:before{
+    content:"₹ ";
+}
+
+.prod-category{
+    color:#8e44ad; /* purple */
+    font-weight:600;
+}
+
+/* ---------- BUTTONS ---------- */
+.prod-btn-cart{
+    background:#2ecc71;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+}
+.prod-btn-cart:hover{
+    background:#27ae60;
+}
+
+.prod-btn-view{
+    background:#3498db;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+}
+.prod-btn-view:hover{
+    background:#2c80b4;
+}
+
+</style>
+
+<div class="prod-page">
+
+    <div class="prod-card">
+
+        <div class="prod-title">Product List</div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <table class="prod-table">
+
+                <tr>
+                    <th>Sl No</th>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Subcategory</th>
+                    <th>Rating</th>
+                    <th>Add</th>
+                    <th>View</th>
+                </tr>
+
+                {% for i, j in productdata %}
+                <tr>
+
+                    <td class="prod-slno">{{forloop.counter}}</td>
+
+                    <td>
+                        <img src="{{i.product_photo.url}}" class="prod-img">
+                    </td>
+
+                    <td class="prod-name">
+                        {{i.product_name}}
+                    </td>
+
+                    <td class="prod-desc">
+                        {{i.product_description}}
+                    </td>
+
+                    <td class="prod-price">
+                        {{i.product_price}}
+                    </td>
+
+                    <td class="prod-category">
+                        {{i.product_subcategory.category.category_name}}
+                    </td>
+
+                    <td class="prod-category">
+                        {{i.product_subcategory.subcategory_name}}
+                    </td>
+
+                    <td>
+                        {% for k in ar %}
+                            {% if k <= j %}
+                                <i class="fas fa-star" style="color: #f1c40f;"></i>
+                            {% else %}
+                                <i class="fas fa-star" style="color: #bdc3c7;"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'Farmer:addtocart' i.id %}" 
+                           class="prod-btn-cart">
+                           Add to Cart
+                        </a>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'Farmer:viewmore' i.id %}" 
+                           class="prod-btn-view">
+                           View More
+                        </a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Farmer:viewproduct' %}"
+</script>
+{% endif %}
+
+{% endblock %}

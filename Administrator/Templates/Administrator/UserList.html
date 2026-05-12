@@ -1,0 +1,113 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.userx9-container {
+    width: 95%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.userx9-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Table */
+.userx9-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+}
+
+/* Table header */
+.userx9-table th {
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Table cells */
+.userx9-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Zebra striping */
+.userx9-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Images */
+.userx9-img {
+    width: 100px;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Back link */
+.userx9-back {
+    display: inline-block;
+    margin-top: 15px;
+    color: #2980b9;
+    text-decoration: none;
+}
+
+.userx9-back:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="userx9-container">
+
+    <h2 class="userx9-title">User Details</h2>
+
+    <table class="userx9-table">
+        <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>DOB</th>
+            <th>Photo</th>
+            <th>Proof</th>
+            <th>District</th>
+            <th>Place</th>
+            <th>Password</th>
+        </tr>
+
+        {% for i in userdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.user_name}}</td>
+            <td>{{i.user_email}}</td>
+            <td>{{i.user_contact}}</td>
+            <td>{{i.user_address}}</td>
+            <td>{{i.user_dob}}</td>
+            <td><img src="{{i.user_photo.url}}" class="userx9-img"></td>
+            <td><img src="{{i.user_proof.url}}" class="userx9-img"></td>
+            <td>{{i.user_place.district.district_name}}</td>
+            <td>{{i.user_place.place_name}}</td>
+            <td>{{i.user_password}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Administrator:homepage' %}" class="userx9-back">← Back</a>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

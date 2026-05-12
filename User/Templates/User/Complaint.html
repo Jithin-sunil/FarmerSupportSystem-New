@@ -1,0 +1,196 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+
+<style>
+    /* Unique CSS for Complaint Page */
+    .cmp-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .cmp-form-card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 40px;
+    }
+
+    .cmp-title {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .cmp-form-group {
+        margin-bottom: 15px;
+    }
+
+    .cmp-label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    .cmp-input, .cmp-textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+        box-sizing: border-box;
+    }
+
+    .cmp-input:focus, .cmp-textarea:focus {
+        border-color: #007bff;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+    }
+
+    .cmp-textarea {
+        height: 120px;
+        resize: vertical;
+    }
+
+    .cmp-btn-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .cmp-submit-btn {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    .cmp-submit-btn:hover {
+        background-color: #0056b3;
+    }
+
+    .cmp-back-link {
+        text-decoration: none;
+        color: #666;
+        font-weight: 500;
+    }
+
+    /* Table Styling */
+    .cmp-table-container {
+        overflow-x: auto;
+    }
+
+    .cmp-data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .cmp-data-table th {
+        background-color: #f8f9fa;
+        color: #333;
+        text-align: left;
+        padding: 15px;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .cmp-data-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        color: #444;
+        font-size: 14px;
+    }
+
+    .cmp-status-badge {
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+        background: #e9ecef;
+    }
+</style>
+
+<div class="cmp-container">
+    
+    <!-- Complaint Form -->
+    <div class="cmp-form-card">
+        <h2 class="cmp-title">Post a Complaint</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="cmp-form-group">
+                <label class="cmp-label" for="title">Complaint Title</label>
+                <input type="text" name="txt_title" id="title" class="cmp-input" placeholder="Enter title..." required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                
+            </div>
+            
+            <div class="cmp-form-group">
+                <label class="cmp-label" for="content">Describe your issue</label>
+                <textarea name="txt_content" id="content" class="cmp-textarea" placeholder="Provide details here..." required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">            
+            </textarea>
+            </div>
+
+            <div class="cmp-btn-wrapper">
+                <a href="{% url 'User:HomePage' %}" class="cmp-back-link">← Back to Home</a>
+                <input type="submit" value="Submit Complaint" class="cmp-submit-btn">
+            </div>
+        </form>
+    </div>
+
+    <!-- Complaint History -->
+    <h3 class="cmp-title">Your Complaint History</h3>
+    <div class="cmp-table-container">
+        <table class="cmp-data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Reply</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in comdata %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td><strong>{{i.complaint_title}}</strong></td>
+                    <td>{{i.complaint_content}}</td>
+                    <td>{{i.complaint_date}}</td>
+                    <td><span class="cmp-status-badge">{{i.complaint_status}}</span></td>
+                    <td>{{i.complaint_reply|default:"Pending..."}}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center;">No complaints found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location = "{% url 'User:Complaint' %}";
+</script>
+{% endif %}
+
+{% endblock %}

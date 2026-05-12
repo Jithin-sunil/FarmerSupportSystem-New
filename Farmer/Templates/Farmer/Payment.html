@@ -1,0 +1,160 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.pay-page{
+    background:linear-gradient(135deg,#e3f2fd,#e8f8f5);
+    padding:40px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- CARD ---------- */
+.pay-card{
+    width:400px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* ---------- TITLE ---------- */
+.pay-title{
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    color:#3498db; /* blue */
+    margin-bottom:20px;
+}
+
+/* ---------- TABLE ---------- */
+.pay-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* LABEL */
+.pay-label{
+    padding:10px;
+    font-weight:600;
+    color:#e74c3c; /* red */
+    width:40%;
+}
+
+/* INPUT CELL */
+.pay-input-cell{
+    padding:10px;
+}
+
+/* INPUT FIELD */
+.pay-input{
+    width:100%;
+    padding:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* AMOUNT */
+.pay-amount{
+    color:#27ae60; /* green */
+    font-weight:700;
+    font-size:16px;
+}
+
+/* ROW STYLE */
+.pay-table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* ---------- BUTTON ---------- */
+.pay-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#3498db,#2ecc71);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+.pay-btn:hover{
+    opacity:0.9;
+}
+
+</style>
+
+<div class="pay-page">
+
+    <div class="pay-card">
+
+        <div class="pay-title">Payment Details</div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <table class="pay-table">
+
+                <tr>
+                    <td class="pay-label">Card Holder</td>
+                    <td class="pay-input-cell">
+                        <input type="text" name="txt_name" class="pay-input" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                        
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="pay-label">Card Number</td>
+                    <td class="pay-input-cell">
+                        <input type="number" name="txt_number" class="pay-input" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="pay-label">CVV</td>
+                    <td class="pay-input-cell">
+                        <input type="number" name="txt_cvv" class="pay-input" required
+                    pattern="[0-3]{0}[0-3]{3}"
+                    title="Must have 3 digits" minlength="3" maxlength="3">  
+                    <div class="error-note-x77">Use strong password</div>                        
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="pay-label">Expiry Date</td>
+                    <td class="pay-input-cell">
+                        <input type="date" name="txt_date" class="pay-input" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="pay-label">Amount</td>
+                    <td class="pay-amount">
+                        ₹ {{bookingdata.booking_amount}}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <button type="submit" class="pay-btn">Pay Now</button>
+                    </td>
+                </tr>
+
+            </table>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Wrapper */
+.ap-wrapper-z1 {
+    width: 95%;
+    margin: 30px auto;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Title */
+.ap-title-z1 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Table */
+.ap-table-z1 {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Header */
+.ap-table-z1 thead {
+    background: linear-gradient(45deg, #3498db, #2ecc71);
+    color: #fff;
+}
+
+.ap-table-z1 th {
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Body */
+.ap-table-z1 td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+/* Zebra */
+.ap-table-z1 tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+/* Hover */
+.ap-table-z1 tbody tr:hover {
+    background: #eef6ff;
+    transition: 0.3s;
+}
+
+/* Image */
+.ap-img-z1 {
+    width: 120px;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Content text */
+.ap-text-z1 {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Buttons */
+.ap-btn-z1 {
+    padding: 6px 12px;
+    margin: 3px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    display: inline-block;
+}
+
+/* Accept */
+.ap-accept-z1 {
+    background: #27ae60;
+    color: white;
+}
+
+/* Reject */
+.ap-reject-z1 {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Status text */
+.ap-status-accepted-z1 {
+    color: green;
+    font-weight: bold;
+}
+
+.ap-status-rejected-z1 {
+    color: red;
+    font-weight: bold;
+}
+</style>
+
+<div class="ap-wrapper-z1">
+    <div class="ap-title-z1">Application Requests</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <table class="ap-table-z1">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Farmer Name</th>
+                    <th>File</th>
+                    <th>Details</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in applydata %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td class="ap-text-z1">{{ i.farmer_id.farmer_name }}</td>
+                    <td>
+                        <img src="{{ i.apply_file.url }}" class="ap-img-z1">
+                    </td>
+                    <td class="ap-text-z1">{{ i.apply_details }}</td>
+                    <td class="ap-text-z1">₹{{ i.apply_amount }}</td>
+
+                    <td>
+                        {% if i.apply_status == 0 %}
+                            <a href="{% url 'Administrator:applyaccept' i.id %}" class="ap-btn-z1 ap-accept-z1">Accept</a>
+                            <a href="{% url 'Administrator:applyreject' i.id %}" class="ap-btn-z1 ap-reject-z1">Reject</a>
+
+                        {% elif i.apply_status == 3 %}
+                            <span class="ap-status-accepted-z1" style="color:orange;">Forwarded to Officer</span>
+                        
+                        {% elif i.apply_status == 1 %}
+                            <span class="ap-status-accepted-z1">Approved by Officer ✔</span>
+
+                        {% elif i.apply_status == 2 %}
+                            <span class="ap-status-rejected-z1">Rejected ✖</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6">No applications found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+
+{% endblock %}

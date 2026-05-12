@@ -1,0 +1,149 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.profiletbl-page{
+    background:linear-gradient(135deg,#e3f2fd,#fff3cd);
+    padding:40px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- TITLE TABLE ---------- */
+.profiletbl-title{
+    width:60%;
+    margin:auto;
+    margin-bottom:10px;
+    text-align:center;
+}
+.profiletbl-title h1{
+    color:#3498db; /* blue */
+}
+
+/* ---------- MAIN TABLE ---------- */
+.profiletbl-main{
+    width:60%;
+    margin:auto;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ---------- IMAGE ---------- */
+.profiletbl-img{
+    text-align:center;
+    padding:20px;
+}
+.profiletbl-img img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:4px solid #2ecc71; /* green */
+}
+
+/* ---------- ROWS ---------- */
+.profiletbl-main td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+/* LABEL */
+.profiletbl-label{
+    font-weight:700;
+    color:#e74c3c; /* red */
+    width:40%;
+}
+
+/* VALUE */
+.profiletbl-value{
+    color:#2c3e50;
+    font-weight:500;
+}
+
+/* alternate rows */
+.profiletbl-main tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* ---------- BACK BUTTON ---------- */
+.profiletbl-back{
+    text-align:center;
+    padding:15px;
+}
+.profiletbl-back a{
+    padding:10px 25px;
+    border-radius:25px;
+    background:linear-gradient(45deg,#e74c3c,#f1c40f,#2ecc71,#3498db);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+}
+.profiletbl-back a:hover{
+    opacity:0.9;
+}
+
+</style>
+
+<div class="profiletbl-page">
+
+    <!-- TITLE -->
+    <div class="profiletbl-title">
+        <h1><u>MY PROFILE</u></h1>
+    </div>
+
+    <!-- TABLE -->
+    <table class="profiletbl-main">
+
+        <!-- IMAGE -->
+        <tr>
+            <td colspan="2" class="profiletbl-img">
+                <img src="{{farmdata.farmer_photo.url}}">
+            </td>
+        </tr>
+
+        <!-- DETAILS -->
+        <tr>
+            <td class="profiletbl-label">Name</td>
+            <td class="profiletbl-value">{{farmdata.farmer_name}}</td>
+        </tr>
+
+        <tr>
+            <td class="profiletbl-label">Email</td>
+            <td class="profiletbl-value">{{farmdata.farmer_email}}</td>
+        </tr>
+
+        <tr>
+            <td class="profiletbl-label">Contact</td>
+            <td class="profiletbl-value">{{farmdata.farmer_contact}}</td>
+        </tr>
+
+        <tr>
+            <td class="profiletbl-label">Address</td>
+            <td class="profiletbl-value">{{farmdata.farmer_address}}</td>
+        </tr>
+
+        <tr>
+            <td class="profiletbl-label">District</td>
+            <td class="profiletbl-value">{{farmdata.farmer_place.district.district_name}}</td>
+        </tr>
+
+        <tr>
+            <td class="profiletbl-label">Place</td>
+            <td class="profiletbl-value">{{farmdata.farmer_place.place_name}}</td>
+        </tr>
+
+        <!-- BACK -->
+        <tr>
+            <td colspan="2" class="profiletbl-back">
+                <a href="{% url 'Farmer:homepage' %}">Back</a>
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+{% endblock %}

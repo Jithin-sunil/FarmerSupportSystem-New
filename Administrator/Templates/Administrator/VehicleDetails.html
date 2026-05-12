@@ -1,0 +1,248 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.vehiclex12-container {
+    width: 80%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.vehiclex12-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Form box */
+.vehiclex12-formbox {
+    background: #f4f6f7;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Inputs */
+.vehiclex12-input,
+.vehiclex12-select,
+.vehiclex12-textarea {
+    width: 95%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
+
+/* Buttons */
+.vehiclex12-btn-submit {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.vehiclex12-btn-submit:hover {
+    background-color: #1e8449;
+}
+
+.vehiclex12-btn-reset {
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.vehiclex12-btn-reset:hover {
+    background-color: #ca6f1e;
+}
+
+/* Table */
+.vehiclex12-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+.vehiclex12-table th {
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+}
+
+.vehiclex12-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+.vehiclex12-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Image */
+.vehiclex12-img {
+    width: 100px;
+    border-radius: 5px;
+}
+
+/* Actions */
+.vehiclex12-delete {
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.vehiclex12-delete:hover {
+    background-color: #c0392b;
+}
+
+.vehiclex12-edit {
+    background-color: #2980b9;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.vehiclex12-edit:hover {
+    background-color: #1f618d;
+}
+
+.vehiclex12-details {
+    background-color: #8e44ad;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.vehiclex12-details:hover {
+    background-color: #6c3483;
+}
+</style>
+
+<div class="vehiclex12-container">
+
+    <h2 class="vehiclex12-title">Vehicle Details Form</h2>
+
+    <div class="vehiclex12-formbox">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table width="100%">
+
+                <tr>
+                    <td>Vehicle Type</td>
+                    <td>
+                        <select name="txt_vehicle" class="vehiclex12-select" required>
+                            <option value="">--select--</option>
+                            {% for i in vehicledata %}
+                            <option value="{{i.id}}"
+                                {% if i.id == editdata.vehicleid %} selected {% endif %}>
+                                {{i.vehicle_type}}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Vehicle No</td>
+                    <td>
+                        <input type="text" name="txt_vehicleno"
+                               class="vehiclex12-input"
+                               value="{{editdata.vehicleno}}"
+                               placeholder="Enter Vehicle Number" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Features</td>
+                    <td>
+                        <textarea name="txt_features"
+                                  class="vehiclex12-textarea"
+                                  required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                                  
+                                  {{editdata.veh_features}}</textarea>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Photo</td>
+                    <td>
+                        <input type="file" name="txt_photo" class="vehiclex12-input" accept="image/*" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Rent</td>
+                    <td>
+                        <input type="number" name="txt_rent"
+                               class="vehiclex12-input"
+                               value="{{editdata.veh_rent}}" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit" class="vehiclex12-btn-submit">
+                        <input type="reset" value="Cancel" class="vehiclex12-btn-reset">
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+    </div>
+
+    <table class="vehiclex12-table">
+        <tr>
+            <th>SNO</th>
+            <th>Vehicle Type</th>
+            <th>Vehicle No</th>
+            <th>Features</th>
+            <th>Photo</th>
+            <th>Rent</th>
+            <th>Delete</th>
+            <th>Edit</th>
+            <th>Gallery</th>
+        </tr>
+
+        {% for i in detaildata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.vehicletype.vehicle_type}}</td>
+            <td>{{i.veh_no}}</td>
+            <td>{{i.veh_features}}</td>
+            <td><img src="{{i.veh_photo.url}}" class="vehiclex12-img"></td>
+            <td>{{i.veh_rent}}</td>
+            <td>
+                <a href="{% url 'Administrator:deldetail' i.id %}" class="vehiclex12-delete">Delete</a>
+            </td>
+            <td>
+                <a href="{% url 'Administrator:editdetail' i.id %}" class="vehiclex12-edit">Edit</a>
+            </td>
+            <td>
+                <a href="{% url 'Administrator:vehiclegallery' i.id %}" class="vehiclex12-details">Details</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

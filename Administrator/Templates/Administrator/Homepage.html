@@ -1,0 +1,497 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spike Free Bootstrap Admin Template by WrapPixel</title>
+    <link rel="shortcut icon" type="image/png" href="{% static 'admin/assets/images/logos/favicon.png' %}" />
+    <link rel="stylesheet" href="{% static 'admin/assets/css/styles.min.css' %}" />
+</head>
+
+<body>
+    <!--  Body Wrapper -->
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+        data-sidebar-position="fixed" data-header-position="fixed">
+
+        <!--  App Topstrip -->
+        <div class="app-topstrip bg-dark py-6 px-3 w-100 d-lg-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center justify-content-center gap-5 mb-2 mb-lg-0">
+                <a class="d-flex justify-content-center" href="https://www.wrappixel.com/" target="_blank">
+                    <img src="{% static 'Main/images/farm.png' %}" alt="" width="50">
+                </a>
+            </div>
+
+        </div>
+        <!-- Sidebar Start -->
+        <aside class="left-sidebar">
+            <!-- Sidebar scroll-->
+            <div>
+                <div class="brand-logo d-flex align-items-center justify-content-between">
+                    <a href="./index.html" class="text-nowrap logo-img">
+                        <img src="{% static 'admin/assets/images/logos/logo.svg' %}" alt="" />
+                    </a>
+                    <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+                        <i class="ti ti-x fs-8"></i>
+                    </div>
+                </div>
+                <!-- Sidebar navigation-->
+                <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+                    <ul id="sidebarnav">
+                        <li class="nav-small-cap">
+                            <iconify-icon icon="solar:menu-dots-linear" class="nav-small-cap-icon fs-4"></iconify-icon>
+                            <span class="hide-menu">Home</span>
+                        </li>
+                        <!-- ---------------------------------- -->
+                        <!-- Dashboard -->
+                        <!-- ---------------------------------- -->
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:homepage' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Home</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:district' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:screencast-2-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">District</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:adminregistration' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Admin Registration</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <span class="sidebar-divider lg"></span>
+                        </li>
+                                               <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:Category' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Category</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:Subcategory' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">SubCategory</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:Brand' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Brand</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:place' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Place</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:userlist' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">UserList</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:viewcomplaint' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">View Complaint</span>
+                                </div>
+                               
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:farmerlist' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Farmer List</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:officerverification' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Office Verification</span>
+                                </div>
+                            
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:insuranceplan' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Insurance Plan</span>
+                                </div>
+                            
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:vehicletype' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Vehicle Type</span>
+                                </div>
+                            
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:vehicledetail' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">Vehicle Detial</span>
+                                </div>
+                               
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:viewfeedback' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">View Feedback</span>
+                                </div>
+                                
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:viewrequest' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">View Request</span>
+                                </div>
+                       
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:viewbooking' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">View Booking</span>
+                                </div>
+                        
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link primary-hover-bg justify-content-between" target="_blank"
+                                href="{% url 'Administrator:viewclaim' %}"
+                                aria-expanded="false">
+                                <div class="d-flex align-items-center gap-6">
+                                    <span class="d-flex">
+                                        <iconify-icon icon="solar:chart-line-duotone" class=""></iconify-icon>
+                                    </span>
+                                    <span class="hide-menu">View Claim</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <span class="sidebar-divider lg"></span>
+                        </li>
+                        <li>
+                            <span class="sidebar-divider lg"></span>
+                        </li> 
+                    </ul>
+                </nav>
+                <!-- End Sidebar navigation -->
+            </div>
+            <!-- End Sidebar scroll-->
+        </aside>
+        <!--  Sidebar End -->
+        <!--  Main wrapper -->
+        <div class="body-wrapper">
+
+            <div class="body-wrapper-inner">
+                <div class="container-fluid">
+                    <!--  Header Start -->
+                    <header class="app-header">
+                        <nav class="navbar navbar-expand-lg navbar-light">
+                            <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
+                                <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link " href="javascript:void(0)" id="drop2"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                            <img src="{% static 'admin/assets/images/profile/user1.jpg' %}" alt=""
+                                                width="35" height="35" class="rounded-circle">
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up"
+                                            aria-labelledby="drop2">
+                                            <div class="message-body">
+                                                <a href="{% url 'Administrator:logout' %}"
+                                                    class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </header>
+                    <!--  Header End -->
+
+                    <!--  Row 1 -->
+                    <div class="row">
+                        <div class="col-lg-8 d-flex align-items-stretch">
+                            <div class="card w-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex mb-4 justify-content-between align-items-center">
+                                        <h5 class="mb-0 fw-bold">Top Paying Clients</h5>
+
+                                        <div class="dropdown">
+                                            <button id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                                class="rounded-circle btn-transparent rounded-circle btn-sm px-1 btn shadow-none">
+                                                <i class="ti ti-dots-vertical fs-7 d-block"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end"
+                                                aria-labelledby="dropdownMenuButton1">
+                                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">Another action</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">Something else here</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="table-responsive" data-simplebar>
+                                        <table class="table table-borderless align-middle text-nowrap">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Profile</th>
+                                                    <th scope="col">Hour Rate</th>
+                                                    <th scope="col">Extra classes</th>
+                                                    <th scope="col">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="me-4">
+                                                                <img src="{% static 'admin/assets/images/profile/user1.jpg' %}"
+                                                                    width="50" class="rounded-circle" alt="" />
+                                                            </div>
+
+                                                            <div>
+                                                                <h6 class="mb-1 fw-bolder">Mark J. Freeman</h6>
+                                                                <p class="fs-3 mb-0">Prof. English</p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0">$150/hour</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0 text-success">
+                                                            +53
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <span
+                                                            class="badge bg-light-success rounded-pill text-success px-3 py-2 fs-3">Available</span>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="me-4">
+                                                                <img src="{% static 'admin/assets/images/profile/user2.jpg' %}"
+                                                                    width="50" class="rounded-circle" alt="" />
+                                                            </div>
+
+                                                            <div>
+                                                                <h6 class="mb-1 fw-bolder">Nina R. Oldman</h6>
+                                                                <p class="fs-3 mb-0">Prof. History</p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0">$150/hour</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0 text-success">
+                                                            +68
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <span
+                                                            class="badge bg-light-primary rounded-pill text-primary px-3 py-2 fs-3">In
+                                                            Class</span>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="me-4">
+                                                                <img src="{% static 'admin/assets/images/profile/user3.jpg' %}"
+                                                                    width="50" class="rounded-circle" alt="" />
+                                                            </div>
+
+                                                            <div>
+                                                                <h6 class="mb-1 fw-bolder">Arya H. Shah</h6>
+                                                                <p class="fs-3 mb-0">Prof. Maths</p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0">$150/hour</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0 text-success">
+                                                            +94
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <span
+                                                            class="badge bg-light-danger rounded-pill text-danger px-3 py-2 fs-3">Absent</span>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="me-4">
+                                                                <img src="{% static 'admin/assets/images/profile/user4.jpg' %}"
+                                                                    width="50" class="rounded-circle" alt="" />
+                                                            </div>
+
+                                                            <div>
+                                                                <h6 class="mb-1 fw-bolder">June R. Smith</h6>
+                                                                <p class="fs-3 mb-0">Prof. Arts</p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0">$150/hour</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="fs-3 fw-normal mb-0 text-success">
+                                                            +27
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <span
+                                                            class="badge bg-light-warning rounded-pill text-warning px-3 py-2 fs-3">On
+                                                            Leave</span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="py-6 px-6 text-center">
+                        <p class="mb-0 fs-4">Design and Developed by <a href="https://www.wrappixel.com/"
+                                target="_blank" class="pe-1 text-primary text-decoration-underline">wrappixel.com</a>
+                            Distributed by <a href="https://themewagon.com/">ThemeWagon</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'admin/assets/libs/jquery/dist/jquery.min.js' %}"></script>
+    <script src="{% static 'admin/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'admin/assets/js/sidebarmenu.js' %}"></script>
+    <script src="{% static 'admin/assets/js/app.min.js' %}"></script>
+    <script src="{% static 'admin/assets/libs/apexcharts/dist/apexcharts.min.js' %}"></script>
+    <script src="{% static 'admin/assets/libs/simplebar/dist/simplebar.js' %}"></script>
+    <script src="{% static 'admin/assets/js/dashboard.js' %}"></script>
+    <!-- solar icons -->
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+</body>
+
+</html>

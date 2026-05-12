@@ -1,0 +1,174 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reply Form</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .adminReplyPageWrapper{
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .adminReplyCardBox{
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            animation: fadeReplyForm 0.5s ease-in-out;
+        }
+
+        .adminReplyHeading{
+            text-align: center;
+            font-size: 30px;
+            color: #1b5e20;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .adminReplyFormGroup{
+            margin-bottom: 25px;
+        }
+
+        .adminReplyLabel{
+            display: block;
+            margin-bottom: 10px;
+            font-size: 17px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .adminReplyTextarea{
+            width: 100%;
+            min-height: 140px;
+            border: 2px solid #c8e6c9;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            resize: none;
+            transition: 0.3s ease;
+            outline: none;
+            background: #fafafa;
+        }
+
+        .adminReplyTextarea:focus{
+            border-color: #43a047;
+            background: #fff;
+            box-shadow: 0 0 8px rgba(67,160,71,0.25);
+        }
+
+        .adminReplyButtonArea{
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .adminReplySubmitBtn{
+            background: linear-gradient(135deg, #43a047, #2e7d32);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 17px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .adminReplySubmitBtn:hover{
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        }
+
+        .adminReplyBackSection{
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .adminReplyBackLink{
+            text-decoration: none;
+            color: #1565c0;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .adminReplyBackLink:hover{
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+
+        @keyframes fadeReplyForm{
+            from{
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="adminReplyPageWrapper">
+
+    <div class="adminReplyCardBox">
+
+        <h2 class="adminReplyHeading">Reply Form</h2>
+
+        <form action="" method="post">
+            {% csrf_token %}
+
+            <div class="adminReplyFormGroup">
+                <label class="adminReplyLabel">Content</label>
+
+                <textarea 
+                    name="txt_content" 
+                    id="txt_content"
+                    class="adminReplyTextarea"
+                    required
+                    title="Name Allows Only Alphabets, Spaces and First Letter Must Be Capital Letter"
+                    minlength="3"
+                    placeholder="Enter your reply here..."></textarea>
+            </div>
+
+            <div class="adminReplyButtonArea">
+                <input type="submit" value="Submit" class="adminReplySubmitBtn">
+            </div>
+
+            <div class="adminReplyBackSection">
+                <a href="{% url 'Administrator:viewcomplaint' %}" class="adminReplyBackLink">
+                    ← Back
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock %}

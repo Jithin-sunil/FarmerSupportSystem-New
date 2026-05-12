@@ -1,0 +1,234 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.sellerx10-container {
+    width: 80%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.sellerx10-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Form box */
+.sellerx10-formbox {
+    background: #f7f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Inputs */
+.sellerx10-input,
+.sellerx10-select,
+.sellerx10-textarea {
+    width: 95%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
+
+/* Buttons */
+.sellerx10-btn-submit {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.sellerx10-btn-submit:hover {
+    background-color: #1e8449;
+}
+
+.sellerx10-btn-cancel {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.sellerx10-btn-cancel:hover {
+    background-color: #c0392b;
+}
+
+/* Back link */
+.sellerx10-back {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #2980b9;
+}
+
+.sellerx10-back:hover {
+    text-decoration: underline;
+}
+
+/* Table */
+.sellerx10-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+.sellerx10-table th {
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+}
+
+.sellerx10-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+.sellerx10-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Images */
+.sellerx10-img {
+    width: 80px;
+    border-radius: 5px;
+}
+</style>
+
+<div class="sellerx10-container">
+
+    <h2 class="sellerx10-title">Seller Registration</h2>
+
+    <div class="sellerx10-formbox">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table width="100%">
+
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" name="txt_name" class="sellerx10-input" required></td>
+                </tr>
+
+                <tr>
+                    <td>Email</td>
+                    <td><input type="email" name="txt_email" class="sellerx10-input" required></td>
+                </tr>
+
+                <tr>
+                    <td>Contact</td>
+                    <td><input type="text" name="txt_contact" class="sellerx10-input" required></td>
+                </tr>
+
+                <tr>
+                    <td>Address</td>
+                    <td><textarea name="txt_address" class="sellerx10-textarea" required></textarea></td>
+                </tr>
+
+                <tr>
+                    <td>Photo</td>
+                    <td><input type="file" name="txt_photo" class="sellerx10-input" required></td>
+                </tr>
+
+                <tr>
+                    <td>Proof</td>
+                    <td><input type="file" name="txt_proof" class="sellerx10-input" required></td>
+                </tr>
+
+                <tr>
+                    <td>District</td>
+                    <td>
+                        <select name="txt_ddldistrict" id="district" class="sellerx10-select" required>
+                            <option value="">--select--</option>
+                            {% for i in districtdata %}
+                            <option value="{{i.id}}">{{i.district_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Place</td>
+                    <td>
+                        <select name="txt_place" id="place" class="sellerx10-select" required>
+                            <option value="">--select--</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Password</td>
+                    <td><input type="password" name="txt_password" class="sellerx10-input" required></td>
+                </tr>
+
+                <tr>
+                    <td align="center">
+                        <input type="submit" value="Submit" class="sellerx10-btn-submit">
+                    </td>
+                    <td align="center">
+                        <input type="reset" value="Cancel" class="sellerx10-btn-cancel">
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+
+        <a href="{% url 'Administrator:homepage' %}" class="sellerx10-back">← Back</a>
+    </div>
+
+    <table class="sellerx10-table">
+        <tr>
+            <th>SNO</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Photo</th>
+            <th>Proof</th>
+            <th>District</th>
+            <th>Place</th>
+            <th>Password</th>
+        </tr>
+
+        {% for i in sellerdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.seller_name}}</td>
+            <td>{{i.seller_email}}</td>
+            <td>{{i.seller_contact}}</td>
+            <td>{{i.seller_address}}</td>
+            <td><img src="{{i.seller_photo.url}}" class="sellerx10-img"></td>
+            <td><img src="{{i.seller_proof.url}}" class="sellerx10-img"></td>
+            <td>{{i.seller_place.district.district_name}}</td>
+            <td>{{i.seller_place.place_name}}</td>
+            <td>********</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<!-- AJAX for Place -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+$("#district").change(function () {
+    var did = $(this).val();
+    var ur = "{% url 'Administrator:ajaxplace' %}";
+    $.ajax({
+        url: ur,
+        data: { did: did },
+        success: function (data) {
+            $("#place").html(data);
+        }
+    });
+});
+</script>
+
+{% endblock %}

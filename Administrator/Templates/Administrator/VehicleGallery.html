@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table border="10" align="center">
+            <tr>
+                <td>File</td>
+                <td><input type="file" name="txt_file" id="file" accept="image/*"></td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td><textarea name="txt_desc" id="desc" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                
+                </textarea></td>
+            </tr>
+            <tr>
+                <td colspan="3" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+    <table border="10" align="center">
+        <tr>
+            <td>Slno</td>
+            <td>Vehicle No</td>
+            <td>Gallery</td>
+            <td>Description</td>
+            <td>Action</td>
+        </tr>
+        {% for i in gallerydata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.vehicle_id.veh_no}}</td>
+            <td><img src="{{i.vehicle_id.veh_photo.url}}" width="200"></td>
+            <td>{{i.vehicle_id.veh_features}}</td>
+            <td><a href="">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spike Free Bootstrap Admin Template by WrapPixel</title>
+    <link rel="shortcut icon" type="image/png" href="{% static 'admin/assets/images/logos/favicon.png' %}" />
+    <link rel="stylesheet" href="{% static 'admin/assets/css/styles.min.css' %}" />
+</head>
+
+<body>
+    </div>
+    <!-- Sidebar Start -->
+    <aside class="left-sidebar">
+        <!-- Sidebar scroll-->
+        <div>
+            <div class="brand-logo d-flex align-items-center justify-content-between">
+                <a href="./index.html" class="text-nowrap logo-img">
+                    <img src="{% static 'admin/assets/images/logos/logo.svg' %}" alt="" />
+                </a>
+                <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+                    <i class="ti ti-x fs-8"></i>
+                </div>
+            </div>
+            <!-- Sidebar navigation-->
+            <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+                <ul id="sidebarnav">
+                    <!-- Dashboard -->
+                    <li class="sidebar-item">
+                        <a class="sidebar-link primary-hover-bg justify-content-between"
+                            href="{% url 'Administrator:homepage' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:home-smile-outline" class="fs-6"></iconify-icon>
+                                <span class="hide-menu">Dashboard</span>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="nav-small-cap mt-4"><span class="hide-menu text-uppercase fw-bold text-muted">Location
+                            Setup</span></li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:district' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:map-point-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">District</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:place' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:map-point-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Place</span>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="nav-small-cap mt-4"><span class="hide-menu text-uppercase fw-bold text-muted">Catalog
+                            Setup</span></li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:Category' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:tag-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Category</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:Subcategory' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:tags-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">SubCategory</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:Brand' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:star-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Brand</span>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="nav-small-cap mt-4"><span class="hide-menu text-uppercase fw-bold text-muted">Operations
+                            Setup</span></li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:insuranceplan' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:shield-check-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Insurance Plan</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:vehicletype' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:bus-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Vehicle Type</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:vehicledetails' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:bus-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Vehicle Detail</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:viewvehiclebooking' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:cart-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Vehicle Bookings</span>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="nav-small-cap mt-4"><span class="hide-menu text-uppercase fw-bold text-muted">User
+                            Management</span></li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:adminregistration' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:user-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Admin Reg</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:employeeregistration' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:user-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Employee Reg</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:userlist' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:users-group-rounded-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">User List</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:farmerlist' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:users-group-rounded-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Farmer List</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:officerverification' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:user-check-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Officer Verification</span>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="nav-small-cap mt-4"><span class="hide-menu text-uppercase fw-bold text-muted">Business
+                            Monitoring</span></li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:viewbooking' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:cart-large-2-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Product Orders</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:viewvehiclebooking' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:delivery-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Machine Rentals</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:viewclaim' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:hand-money-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Insurance Claims</span>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="nav-small-cap mt-4"><span class="hide-menu text-uppercase fw-bold text-muted">Feedback &
+                            Support</span></li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:viewcomplaint' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:danger-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">Complaints</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'Administrator:viewfeedback' %}">
+                            <div class="d-flex align-items-center gap-6">
+                                <iconify-icon icon="solar:chat-line-linear" class="fs-6"></iconify-icon><span
+                                    class="hide-menu">User Feedback</span>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- End Sidebar navigation -->
+        </div>
+        <!-- End Sidebar scroll-->
+    </aside>
+    <!--  Sidebar End -->
+    <!--  Main wrapper -->
+    <div class="body-wrapper">
+
+        <div class="body-wrapper-inner">
+            <div class="container-fluid">
+                <!--  Header Start -->
+                <header class="app-header">
+                    <nav class="navbar navbar-expand-lg navbar-light">
+                        <ul class="navbar-nav">
+                            <li class="nav-item d-block d-xl-none">
+                                <a class="nav-link sidebartoggler " id="headerCollapse" href="javascript:void(0)">
+                                    <i class="ti ti-menu-2"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link " href="javascript:void(0)" id="drop1" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <iconify-icon icon="solar:user-circle-linear" class="fs-6"></iconify-icon>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-animate-up dropdown-menu-end"
+                                    aria-labelledby="drop1">
+                                    <div class="message-body">
+                                        <a href="{% url 'Administrator:logout' %}"
+                                            class="dropdown-item text-danger fw-bold">
+                                            <i class="ti ti-power fs-6"></i> Logout
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                </header>
+                <!--  Header End -->
+
+                <!--  Row 1 -->
+                <div class="row">
+
+                    {% block content %}
+                    {% endblock %}
+
+
+                    <div class="py-6 px-6 text-center">
+                        <p class="mb-0 fs-4">Design and Developed by <a href="https://www.wrappixel.com/"
+                                target="_blank" class="pe-1 text-primary text-decoration-underline">wrappixel.com</a>
+                            Distributed by <a href="https://themewagon.com/">ThemeWagon</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'admin/assets/libs/jquery/dist/jquery.min.js' %}"></script>
+    <script src="{% static 'admin/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'admin/assets/js/sidebarmenu.js' %}"></script>
+    <script src="{% static 'admin/assets/js/app.min.js' %}"></script>
+    <script src="{% static 'admin/assets/libs/apexcharts/dist/apexcharts.min.js' %}"></script>
+    <script src="{% static 'admin/assets/libs/simplebar/dist/simplebar.js' %}"></script>
+    <script src="{% static 'admin/assets/js/dashboard.js' %}"></script>
+    <!-- solar icons -->
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+</body>
+
+</html>

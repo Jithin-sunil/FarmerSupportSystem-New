@@ -1,0 +1,115 @@
+{% extends 'AgricultureOfficer/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Farmers</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container my-5">
+
+    <div class="row align-items-center mb-4">
+        <div class="col-md-7">
+            <h3 class="fw-bold text-success mb-1">
+                <i class="bi bi-geo-alt-fill"></i> Nearby Farmers
+            </h3>
+            <p class="text-muted small">Viewing farmers in your assigned area</p>
+        </div>
+        <div class="col-md-5">
+            <div class="input-group shadow-sm">
+                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" id="farmerSearch" class="form-control border-start-0" placeholder="Filter by name, email, or place...">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="farmerTable">
+                    <thead class="table-success">
+                        <tr class="small fw-bold text-uppercase">
+                            <th class="ps-4" style="width: 80px;">Photo</th>
+                            <th>Farmer Details</th>
+                            <th>Contact Info</th>
+                            <th>Address</th>
+                            <th>Place</th> 
+                        </tr>
+                    </thead>
+
+                    <tbody class="bg-white">
+                        {% for f in farmers %}
+                        <tr>
+                            <td class="ps-4">
+                                {% if f.farmer_photo %}
+                                <img src="{{ f.farmer_photo.url }}" 
+                                     class="rounded-circle border" 
+                                     width="50" height="50" 
+                                     style="object-fit:cover;" alt="Farmer Profile">
+                                {% else %}
+                                <div class="rounded-circle bg-light text-secondary d-flex align-items-center justify-content-center border" 
+                                     style="width: 50px; height: 50px;">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">{{ f.farmer_name }}</div>
+                                <div class="text-muted small">{{ f.farmer_email }}</div>
+                            </td>
+                            <td>
+                                <div class="small"><i class="bi bi-telephone text-success me-1"></i> {{ f.farmer_contact }}</div>
+                            </td>
+                            <td>
+                                <span class="text-muted small d-block" style="max-width: 250px;">
+                                    {{ f.farmer_address|truncatechars:50 }}
+                                </span>
+                            </td>
+                            <td class="small">
+                                    <i class="bi bi-geo-alt text-danger me-1"></i>
+                                    {{ f.farmer_place.district.district_name }}<br>
+                                    <span class="text-muted">{{ f.farmer_place.place_name }}</span>
+                                </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="py-5 text-center">
+                                <i class="bi bi-search text-muted opacity-25" style="font-size: 3rem;"></i>
+                                <p class="mt-3 text-muted">No records found for this area.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById('farmerSearch').addEventListener('keyup', function() {
+        let searchValue = this.value.toLowerCase();
+        let tableRows = document.querySelectorAll('#farmerTable tbody tr');
+        
+        tableRows.forEach(row => {
+            let rowContent = row.textContent.toLowerCase();
+            row.style.display = rowContent.includes(searchValue) ? '' : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>
+{% endblock %}

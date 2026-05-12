@@ -1,0 +1,114 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.complaintx11-container {
+    width: 95%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.complaintx11-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Table */
+.complaintx11-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+.complaintx11-table th {
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Cells */
+.complaintx11-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Zebra rows */
+.complaintx11-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Reply button */
+.complaintx11-reply {
+    background-color: #3498db;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.complaintx11-reply:hover {
+    background-color: #2c80b4;
+}
+
+/* Reply text */
+.complaintx11-replied {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* Back link */
+.complaintx11-back {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #2980b9;
+}
+
+.complaintx11-back:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="complaintx11-container">
+
+    <h2 class="complaintx11-title">View Complaints</h2>
+
+    <table class="complaintx11-table">
+        <tr>
+            <th>Slno</th>
+            <th>User Name</th>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in comdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.user_id.user_name}}</td>
+            <td>{{i.complaint_title}}</td>
+            <td>{{i.complaint_content}}</td>
+            <td>{{i.complaint_date}}</td>
+            <td>
+                {% if i.complaint_status == 0 %}
+                    <a href="{% url 'Administrator:reply' i.id %}" class="complaintx11-reply">Reply</a>
+                {% else %}
+                    <span class="complaintx11-replied">{{i.complaint_reply}}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Administrator:homepage' %}" class="complaintx11-back">← Back</a>
+
+</div>
+
+{% endblock %}

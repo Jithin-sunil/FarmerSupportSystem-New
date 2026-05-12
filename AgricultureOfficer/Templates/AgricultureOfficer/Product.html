@@ -1,0 +1,203 @@
+{% extends 'AgricultureOfficer/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.agri-form-wrapper {
+    width: 60%;
+    margin: 40px auto;
+    background: #f9fbfc;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.agri-form-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #2e7d32;
+}
+
+/* Form Grid */
+.agri-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Labels */
+.agri-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+.agri-input,
+.agri-textarea,
+.agri-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.agri-input:focus,
+.agri-textarea:focus,
+.agri-select:focus {
+    border-color: #2e7d32;
+    outline: none;
+}
+
+/* Buttons */
+.agri-btn-group {
+    grid-column: span 2;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.agri-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.agri-btn-submit {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.agri-btn-cancel {
+    background-color: #ccc;
+    margin-right: 10px;
+}
+
+/* Table */
+.agri-table-wrapper {
+    width: 90%;
+    margin: 30px auto;
+}
+
+.agri-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.agri-table th, .agri-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.agri-table th {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.agri-table img {
+    border-radius: 6px;
+}
+</style>
+
+<div class="agri-form-wrapper">
+    <div class="agri-form-title">Add Product</div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="agri-form-grid">
+
+            <label class="agri-label">Name</label>
+            <input type="text" name="txt_name" class="agri-input" required
+                                title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">
+
+            <label class="agri-label">Description</label>
+            <textarea name="txt_description" class="agri-textarea" required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">        
+        </textarea>
+
+            <label class="agri-label">Price</label>
+            <input type="number" name="txt_price" class="agri-input" required>
+
+            <label class="agri-label">Photo</label>
+            <input type="file" name="txt_photo" class="agri-input" accept="image/*" required>
+
+            <label class="agri-label">Category</label>
+            <select name="txt_ddlcategory" id="category" class="agri-select" required>
+                <option value="">--select--</option>
+                {% for i in categorydata %}
+                <option value="{{i.id}}">{{i.category_name}}</option>
+                {% endfor %}
+            </select>
+
+            <label class="agri-label">SubCategory</label>
+            <select name="txt_subcategory" id="subcategory" class="agri-select" required>
+                <option value="">--select--</option>
+                {% for i in subcategorydata %}
+                <option value="{{i.id}}">{{i.subcategory_name}}</option>
+                {% endfor %}
+            </select>
+
+            <div class="agri-btn-group">
+                <button type="reset" class="agri-btn agri-btn-cancel">Cancel</button>
+                <button type="submit" class="agri-btn agri-btn-submit">Submit</button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<div class="agri-table-wrapper">
+    <table class="agri-table">
+        <tr>
+            <th>SNO</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Photo</th>
+            <th>Category</th>
+            <th>SubCategory</th>
+            <th>Gallery</th>
+            <th>Stock</th>
+        </tr>
+
+        {% for i in productdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.product_name}}</td>
+            <td>{{i.product_description}}</td>
+            <td>{{i.product_price}}</td>
+            <td><img src="{{i.product_photo.url}}" width="120"></td>
+            <td>{{i.product_subcategory.category.category_name}}</td>
+            <td>{{i.product_subcategory.subcategory_name}}</td>
+            <td><a href="{% url 'AgricultureOfficer:productgallery' i.id %}">Gallery</a></td>
+            <td><a href="{% url 'AgricultureOfficer:stock' i.id %}">Stock</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+$("#category").change(function () {
+    var did = $(this).val();
+    var ur = "{% url 'Administrator:ajaxsubcategory' %}";
+    $.ajax({
+        url: ur,
+        data: { did: did },
+        success: function (data) {
+            $("#subcategory").html(data);
+        },
+    });
+});
+</script>
+
+{% endblock %}

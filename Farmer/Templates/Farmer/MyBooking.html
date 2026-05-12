@@ -1,0 +1,165 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+
+/* ---------- PAGE ---------- */
+.order-page{
+    background:linear-gradient(135deg,#e3f2fd,#fdebd0);
+    padding:30px;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ---------- CARD ---------- */
+.order-card{
+    width:90%;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ---------- TITLE ---------- */
+.order-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#3498db;
+    margin-bottom:20px;
+}
+
+/* ---------- TABLE ---------- */
+.order-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER */
+.order-table th{
+    background:#3498db;
+    color:#fff;
+    padding:12px;
+    text-align:center;
+}
+
+/* ROW */
+.order-table td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+/* ---------- IMAGE ---------- */
+.order-img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid #3498db;
+}
+
+/* ---------- PRICE ---------- */
+.order-price{
+    color:#27ae60;
+    font-weight:700;
+}
+.order-price:before{
+    content:"₹ ";
+}
+
+/* ---------- BUTTON ---------- */
+.order-rating-btn{
+    background:#9b59b6;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size: 13px;
+    font-weight: 600;
+}
+.order-rating-btn:hover{
+    background:#7d3c98;
+}
+
+</style>
+
+<div class="order-page">
+    <div class="order-card">
+
+        <div class="order-title">My Orders</div>
+
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Product Details</th>
+                    <th>Photo</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in bookingdata %}
+                <tr style="background:#f1f4f9;">
+                    <td colspan="5" style="text-align: left; padding: 15px; border-top: 2px solid #3498db;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong style="color: #2c3e50;">Order ID:</strong> #{{ i.id }} | 
+                                <strong style="color: #2c3e50;">Date:</strong> {{ i.booking_date }}
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="status-badge" style="
+                                    padding: 5px 15px;
+                                    border-radius: 20px;
+                                    color: white;
+                                    font-size: 12px;
+                                    font-weight: 700;
+                                    background: {% if i.booking_status == 5 %}#2ecc71{% elif i.booking_status == 1 %}#3498db{% else %}#f39c12{% endif %};
+                                ">
+                                    {% if i.booking_status == 1 %}Order Placed
+                                    {% elif i.booking_status == 2 %}Packed
+                                    {% elif i.booking_status == 3 %}Shipped
+                                    {% elif i.booking_status == 4 %}Out for Delivery
+                                    {% elif i.booking_status == 5 %}Delivered
+                                    {% endif %}
+                                </span>
+                                <strong style="margin-left: 15px; color: #2ecc71;">Total: ₹{{ i.booking_amount }}</strong>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                {% for j in i.tbl_cart_set.all %}
+                <tr>
+                    <td style="text-align: left; padding-left: 30px;">
+                        <strong style="color: #2c3e50;">{{ j.product_id.product_name }}</strong><br>
+                        <small style="color: #7f8c8d;">{{ j.product_id.product_description }}</small>
+                    </td>
+                    <td>
+                        <img src="{{ j.product_id.product_photo.url }}" class="order-img">
+                    </td>
+                    <td>{{ j.cart_quantity }}</td>
+                    <td class="order-price">{{ j.product_id.product_price }}</td>
+                    <td>
+                        {% if i.booking_status == 5 %}
+                        <a href="{% url 'Farmer:rating' j.product_id.id %}" class="order-rating-btn">Rate Product</a>
+                        {% else %}
+                        <span style="color: #95a5a6; font-size: 12px;">Locked</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="padding: 40px; color: #95a5a6;">You have no bookings yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

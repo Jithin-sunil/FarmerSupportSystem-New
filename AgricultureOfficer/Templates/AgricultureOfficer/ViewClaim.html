@@ -1,0 +1,138 @@
+{% extends 'AgricultureOfficer/Header.html' %}
+{% block content %}
+
+<style>
+    .complaint-wrapper {
+        padding: 40px;
+        background: #f4f7fb;
+        min-height: 100vh;
+    }
+
+    .complaint-card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        padding: 25px;
+    }
+
+    .complaint-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .complaint-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .complaint-table th {
+        background: #2c7be5;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .complaint-table td {
+        padding: 12px;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 14px;
+    }
+
+    .complaint-table tr:hover {
+        background: #f1f5ff;
+    }
+
+    .complaint-img {
+        width: 120px;
+        height: auto;
+        border-radius: 6px;
+    }
+
+    .status-text {
+        font-weight: 500;
+        color: #555;
+    }
+
+    .btn-accept {
+        padding: 6px 12px;
+        background: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 13px;
+        margin-right: 5px;
+    }
+
+    .btn-reject {
+        padding: 6px 12px;
+        background: #dc3545;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 13px;
+    }
+
+    .btn-accept:hover {
+        background: #218838;
+    }
+
+    .btn-reject:hover {
+        background: #c82333;
+    }
+
+    .status-rejected {
+        color: red;
+        font-weight: 600;
+    }
+</style>
+
+<div class="complaint-wrapper">
+    <div class="complaint-card">
+        <div class="complaint-title">View Insurance Claims</div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <table class="complaint-table">
+                <tr>
+                    <th>Sl No</th>
+                    <th>Farmer Name</th>
+                    <th>Plan Name</th>
+                    <th>File</th>
+                    <th>Details</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for i in claimdata %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.farmer_id.farmer_name}}</td>
+                    <td>{{i.plan_id.insurance_name}}</td>
+                    <td>
+                        <img src="{{i.claim_file.url}}" class="complaint-img">
+                    </td>
+                    <td>{{i.claim_details}}</td>
+                    <td>
+                        {% if i.claim_status == 1 %}
+                            <span class="status-text">Pending Review</span><br><br>
+                            <a href="{% url 'AgricultureOfficer:claimaccept' i.id %}" class="btn-accept">Accept</a>
+                            <a href="{% url 'AgricultureOfficer:claimreject' i.id %}" class="btn-reject">Reject</a>
+                        {% elif i.claim_status == 2 %}
+                            <span class="status-text" style="color:green;">Verified - Sent to Admin</span>
+                        {% elif i.claim_status == 4 %}
+                            <span class="status-rejected">Rejected</span>
+                        {% elif i.claim_status == 3 %}
+                            <span class="status-text" style="color:blue;">Processed/Paid</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

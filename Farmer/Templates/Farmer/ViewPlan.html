@@ -1,0 +1,162 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<style>
+    /* ---------- PAGE ---------- */
+    .ins-page {
+        background: linear-gradient(135deg, #e3f2fd, #fef9e7);
+        padding: 40px;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    /* ---------- CARD ---------- */
+    .ins-card {
+        width: 85%;
+        margin: auto;
+        background: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ---------- TITLE ---------- */
+    .ins-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: #3498db;
+        /* blue */
+        margin-bottom: 20px;
+    }
+
+    /* ---------- TABLE ---------- */
+    .ins-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    /* HEADER */
+    .ins-table th {
+        background: #3498db;
+        color: #fff;
+        padding: 12px;
+        text-align: center;
+    }
+
+    /* ROW */
+    .ins-table td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* alternate rows */
+    .ins-table tr:nth-child(even) {
+        background: #f9f9f9;
+    }
+
+    /* ---------- TEXT COLORS ---------- */
+    .ins-slno {
+        color: #e74c3c;
+        /* red */
+        font-weight: 700;
+    }
+
+    .ins-name {
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    .ins-details {
+        color: #e67e22;
+        /* orange/yellow */
+    }
+
+    .ins-amount {
+        color: #27ae60;
+        /* green */
+        font-weight: 700;
+    }
+
+    .ins-amount:before {
+        content: "₹ ";
+    }
+
+    /* ---------- BUTTON ---------- */
+    .ins-btn {
+        background: linear-gradient(45deg, #e74c3c, #f1c40f, #2ecc71, #3498db);
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .ins-btn:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="ins-page">
+
+    <div class="ins-card">
+
+        <div class="ins-title">Insurance Plans</div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <table class="ins-table">
+
+                <tr>
+                    <th>Sl No</th>
+                    <th>Plan Name</th>
+                    <th>Details</th>
+                    <th>Amount</th>
+                    <th>File</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for i in insurancedata %}
+                <tr>
+
+                    <td class="ins-slno">{{forloop.counter}}</td>
+
+                    <td class="ins-name">
+                        {{i.insurance_name}}
+                    </td>
+
+                    <td class="ins-details">
+                        {{i.insurance_details}}
+                    </td>
+
+                    <td class="ins-amount">
+                        {{i.insurance_amount}}
+                    </td>
+
+                    <td>
+                        {% if i.insurance_file %}
+                        <a href="{{ i.insurance_file.url }}" target="_blank" style="color: #3498db; font-weight: 600;">View Document</a>
+                        {% else %}
+                        <span style="color: #95a5a6;">N/A</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'Farmer:apply' i.id %}" class="ins-btn">
+                            Apply
+                        </a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

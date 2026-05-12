@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+    </form>
+    <table border="5" align="center">
+        <tr>
+            <td>Slno</td>
+            <td>File</td>
+            <td>Detail</td>
+            <td>Amount</td>
+            <td>Status</td>
+            <td>Action</td>
+        </tr>
+        {% for i in applydata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td><img src="{{i.apply_file.url}}" width="100"></td>
+            <td>{{i.apply_details}}</td>
+            <td>{{i.apply_amount}}</td>
+            <td>{{i.apply_status}}</td>
+                <td>
+                    {% if i.apply_status == 0 %}    
+                    Waiting for officer approval
+                    {% elif i.apply_status == 1 %}
+                        {% if i.claim_status == 0 %}
+                        Approved | <a href="{% url 'Farmer:claim' i.id %}">Claim Money</a>
+                        {% elif i.claim_status == 1 %}
+                        Claim Pending
+                        {% elif i.claim_status == 2 %}
+                        Claim Approved
+                        {% elif i.claim_status == 3 %}
+                        Claim Rejected
+                        {% endif %}
+                    {% elif i.apply_status == 2 %}
+                    Application Rejected
+                    {% endif %}   
+                </td>           
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}

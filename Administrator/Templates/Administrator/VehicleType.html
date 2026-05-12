@@ -1,0 +1,102 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<style>
+/* Container */
+.vehx12-container {
+    width: 50%;
+    margin: 50px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.vehx12-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Form box */
+.vehx12-formbox {
+    background: #f4f6f7;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Input */
+.vehx12-input {
+    width: 95%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
+
+/* Button */
+.vehx12-btn {
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.vehx12-btn:hover {
+    background-color: #1f6692;
+}
+
+/* Back link */
+.vehx12-back {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #2980b9;
+}
+
+.vehx12-back:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="vehx12-container">
+
+    <h2 class="vehx12-title">Vehicle Type Form</h2>
+
+    <div class="vehx12-formbox">
+        <form method="post">
+            {% csrf_token %}
+            <table width="100%">
+                
+                <tr>
+                    <td>Vehicle Type</td>
+                    <td>
+                        <input type="text" name="txt_vehicle"
+                               class="vehx12-input"
+                               placeholder="Enter Vehicle Type.." required
+                    title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                    pattern="^[A-Z]+[a-zA-Z ]*$" minlength="3">                               
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit" class="vehx12-btn">
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+
+        <a href="{% url 'Administrator:homepage' %}" class="vehx12-back">← Back</a>
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+</script>
+{% endif %}
+
+{% endblock %}

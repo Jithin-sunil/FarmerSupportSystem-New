@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <form action="" method="post">
+        {% csrf_token %}
+    <table border="1">
+        <tr>
+            <td>First Name</td>
+            <td><input type="text" name="fname" id="fname"></td>
+        </tr>
+        <tr>
+            <td>Last Name</td>
+            <td><input type="text" name="lname" id="lname"></td>
+        </tr>
+        <tr>
+            <td>Roll No</td>
+            <td><input type="number" name="rno" id="rno"></td>
+        </tr>
+        <tr>
+            <td>Department</td>
+            <td><select name="dept" id="dept">
+            <option value="sel">--SELECT--</option>
+            <option value="BCA">BCA</option>
+            <option value="BCOM">BCOM</option>
+            <option value="PSY">PSY</option></select></td>
+        </tr>
+        <tr>
+            <td>Mark 1</td>
+            <td><input type="number" name="m1" id="m1"></td>
+        </tr>
+        <tr>
+            <td>Mark 2</td>
+            <td><input type="number" name="m2" id="m2"></td>
+        </tr>
+        <tr>
+            <td>Mark 3</td>
+            <td><input type="number" name="m3" id="m3"></td>
+        </tr>
+        <tr>
+            <td><input type="submit" value="Submit"></td>
+        </tr>
+        <tr>
+            <td>Full Name</td>
+            <td>{{fullname}}</td>
+        </tr>
+        <tr>
+            <td>Roll No</td>
+            <td>{{rollno}}</td>
+        </tr>
+        <tr>
+            <td>Department</td>
+            <td>{{dept}}</td>
+        </tr>
+        <tr>
+            <td>TotalMark</td>
+            <td>{{totmark}}</td>
+        </tr>
+        <tr>
+            <td>Grade</td>
+            <td>{{grade}}</td>
+        </tr>
+        <tr>
+            <td>Percentage</td>
+            <td>{{percent}}</td>
+        </tr>
+    </table>
+    </form>
+</body>
+</html>
